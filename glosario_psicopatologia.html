@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glosario de Psicopatología</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --surface: #16181f;
+    --surface2: #1e2028;
+    --border: #2a2d38;
+    --accent: #c8a96e;
+    --accent2: #7bb3d8;
+    --text: #e8e4dc;
+    --muted: #8a8fa3;
+    --danger: #c97070;
+    --success: #70c99a;
+    --tag-bg: rgba(200,169,110,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* ───── HEADER ───── */
+  .site-header {
+    background: linear-gradient(160deg, #16181f 0%, #1a1c25 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    position: relative;
+  }
+  .site-header h1 span { color: var(--accent); }
+  .site-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .search-wrap {
+    max-width: 560px;
+    margin: 0 auto 1rem;
+    position: relative;
+  }
+  .search-icon {
+    position: absolute;
+    left: 1.1rem; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+  #search-bar {
+    width: 100%;
+    padding: 0.85rem 1.2rem 0.85rem 2.8rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  #search-bar:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,169,110,0.12);
+  }
+  #search-bar::placeholder { color: var(--muted); }
+  #search-count {
+    position: absolute;
+    right: 1.2rem; top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .mode-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .mode-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .mode-btn:hover, .mode-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0e0f13;
+  }
+
+  /* ───── CATEGORY FILTER BAR ───── */
+  .cat-filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.5rem 0;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .cat-filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .cat-filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .cat-filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0e0f13;
+  }
+
+  /* ───── LAYOUT ───── */
+  .layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 2rem;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  /* ───── SIDEBAR ───── */
+  .sidebar {
+    width: 210px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 0.9rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+  .sidebar h2 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+    padding-left: 0.5rem;
+  }
+  .sidebar ul { list-style: none; }
+  .sidebar ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.38rem 0.55rem;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+  .sidebar ul li a:hover { background: var(--surface2); color: var(--text); }
+  .sidebar ul li a.active-section { background: var(--tag-bg); color: var(--accent); }
+  .sidebar ul li a .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.64rem;
+    background: var(--surface2);
+    color: var(--muted);
+    padding: 0.1rem 0.35rem;
+    border-radius: 10px;
+    flex-shrink: 0;
+    margin-left: 0.3rem;
+  }
+
+  /* ───── MAIN ───── */
+  main { flex: 1; min-width: 0; }
+
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+    display: none;
+  }
+  .no-results .nr-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  /* ───── SECTION HEADERS ───── */
+  .cat-section { margin-bottom: 3rem; }
+  .cat-section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cat-section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cat-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+  }
+
+  /* ───── GRID / LIST ───── */
+  .terms-grid { display: grid; gap: 0.85rem; }
+  .terms-grid.view-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .terms-grid.view-list { grid-template-columns: 1fr; }
+
+  /* ───── TERM CARD ───── */
+  .term-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .term-card:hover {
+    border-color: rgba(200,169,110,0.35);
+    transform: translateY(-1px);
+  }
+  .term-card.expanded { border-color: var(--accent); }
+
+  .card-header {
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .card-header-left { flex: 1; }
+  .card-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.15rem;
+    line-height: 1.3;
+  }
+  .card-subcategory {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.66rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .card-shortdef {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+    font-style: italic;
+  }
+  .card-toggle {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .term-card.expanded .card-toggle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0e0f13;
+    transform: rotate(45deg);
+  }
+
+  .card-body {
+    display: none;
+    padding: 0 1.3rem 1.3rem;
+    border-top: 1px solid var(--border);
+  }
+  .term-card.expanded .card-body { display: block; }
+
+  .card-section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 0.9rem;
+    margin-bottom: 0.35rem;
+  }
+  .card-longdef { color: var(--text); font-size: 0.88rem; line-height: 1.65; }
+  .features-list { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+  .features-list li {
+    display: flex; align-items: flex-start; gap: 0.45rem;
+    font-size: 0.85rem; color: var(--text);
+  }
+  .features-list li::before { content: '→'; color: var(--accent2); flex-shrink: 0; margin-top: 0.05em; }
+  .dx-box {
+    background: var(--surface2);
+    border-left: 2px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .dx-box strong { color: var(--accent2); }
+  .subtypes-block {
+    background: rgba(200,169,110,0.06);
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.83rem;
+    color: var(--text);
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+
+  /* Normal tag */
+  .normal-tag {
+    display: inline-block;
+    background: rgba(112,201,154,0.12);
+    border: 1px solid rgba(112,201,154,0.25);
+    color: #70c99a;
+    font-size: 0.65rem;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 10px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+  }
+
+  /* ───── FLASHCARD MODE ───── */
+  #flashcard-view {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+  }
+  .fc-meta {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 1.5rem; flex-wrap: wrap; justify-content: center;
+  }
+  .fc-progress-bar { width: 200px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .fc-progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s; }
+  .fc-counter { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--muted); }
+  .fc-category-badge { font-size: 0.76rem; background: var(--tag-bg); color: var(--accent); padding: 0.22rem 0.7rem; border-radius: 20px; font-weight: 500; }
+
+  .flashcard { width: min(600px, 100%); min-height: 300px; perspective: 1000px; cursor: pointer; margin-bottom: 1.5rem; }
+  .fc-inner { position: relative; width: 100%; min-height: 300px; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d; }
+  .flashcard.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute; inset: 0; min-height: 300px;
+    backface-visibility: hidden; border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2.2rem; text-align: center; border: 1px solid var(--border);
+  }
+  .fc-front { background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%); }
+  .fc-back { background: linear-gradient(135deg, rgba(200,169,110,0.08) 0%, var(--surface) 100%); transform: rotateY(180deg); border-color: rgba(200,169,110,0.3); }
+  .fc-hint { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+  .fc-term-text { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .fc-back-content { width: 100%; }
+  .fc-def { font-size: 0.88rem; color: var(--text); line-height: 1.6; margin-bottom: 0.8rem; }
+  .fc-dx { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+
+  .fc-actions { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .fc-btn { padding: 0.55rem 1.5rem; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; border: 1px solid var(--border); transition: all 0.2s; }
+  .fc-btn-prev { background: var(--surface2); color: var(--muted); }
+  .fc-btn-prev:hover { border-color: var(--muted); color: var(--text); }
+  .fc-btn-next { background: var(--accent); color: #0e0f13; border-color: var(--accent); }
+  .fc-btn-next:hover { opacity: 0.85; }
+  .fc-btn-shuffle { background: var(--surface2); color: var(--muted); }
+  .fc-btn-shuffle:hover { border-color: var(--accent); color: var(--accent); }
+
+  .fc-filter { display: flex; gap: 0.45rem; flex-wrap: wrap; justify-content: center; max-width: 780px; }
+  .fc-filter-btn {
+    padding: 0.28rem 0.75rem; border-radius: 20px; font-size: 0.74rem;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface2); color: var(--muted); transition: all 0.2s;
+  }
+  .fc-filter-btn.active { background: var(--tag-bg); border-color: var(--accent); color: var(--accent); }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) { .sidebar { display: none; } .layout { padding: 1.2rem 1rem; } }
+  @media (max-width: 600px) { .terms-grid.view-grid { grid-template-columns: 1fr; } .stats-bar { gap: 1.2rem; } }
+
+  .kb-hint {
+    position: fixed; bottom: 1.2rem; right: 1.2rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.45rem 0.75rem;
+    font-size: 0.68rem; color: var(--muted);
+    font-family: 'DM Mono', monospace; z-index: 100; opacity: 0.7;
+  }
+  kbd { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 0.1rem 0.32rem; font-family: 'DM Mono', monospace; font-size: 0.67rem; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Glosario de <span>Psicopatología</span></h1>
+  <p>Semiología Psiquiátrica · Referencia Clínica</p>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-number" id="total-terms">—</span><span class="stat-label">Términos</span></div>
+    <div class="stat"><span class="stat-number" id="total-cats">—</span><span class="stat-label">Categorías</span></div>
+    <div class="stat"><span class="stat-number" id="subtype-count">—</span><span class="stat-label">Con subtipos</span></div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-bar" placeholder="Buscar término, categoría o descripción…" autocomplete="off">
+    <span id="search-count"></span>
+  </div>
+  <div class="mode-bar">
+    <button class="mode-btn active" onclick="setMode('glossary',this)">📖 Glosario</button>
+    <button class="mode-btn" onclick="setMode('grid',this)">⊞ Cuadrícula</button>
+    <button class="mode-btn" onclick="setMode('flashcards',this)">🃏 Flashcards</button>
+  </div>
+</header>
+
+<!-- Category filter bar (glossary/grid modes) -->
+<div class="cat-filter-bar" id="cat-filter-bar"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <h2>Categorías</h2>
+    <ul id="nav-list"></ul>
+  </aside>
+  <main id="glossary-view"></main>
+  <div id="flashcard-view">
+    <div class="fc-meta">
+      <span class="fc-category-badge" id="fc-cat-badge">Todas</span>
+      <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-progress" style="width:0%"></div></div>
+      <span class="fc-counter" id="fc-counter">1 / 1</span>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="fc-inner" id="fc-inner">
+        <div class="fc-front">
+          <p class="fc-hint">Toca para ver la definición</p>
+          <p class="fc-term-text" id="fc-term-text"></p>
+        </div>
+        <div class="fc-back">
+          <div class="fc-back-content" id="fc-back-content"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button class="fc-btn fc-btn-prev" onclick="prevCard()">← Anterior</button>
+      <button class="fc-btn fc-btn-shuffle" onclick="shuffleCards()">⇄ Mezclar</button>
+      <button class="fc-btn fc-btn-next" onclick="nextCard()">Siguiente →</button>
+    </div>
+    <div class="fc-filter" id="fc-filter"></div>
+  </div>
+</div>
+
+<div class="no-results" id="no-results">
+  <div class="nr-icon">◌</div>
+  <p>No se encontraron términos para "<span id="nr-query"></span>"</p>
+</div>
+
+<div class="kb-hint"><kbd>←</kbd><kbd>→</kbd> navegar · <kbd>Space</kbd> voltear</div>
+
+<script>
+const terms = [
+  // ── CONCIENCIA ──
+  { term:'Obnubilación', category:'Conciencia', shortDef:'Enturbiamiento leve de la lucidez', longDef:'Estado en el que disminuye la claridad de la conciencia, con tendencia al ensueño, lentitud en el pensamiento y reducción de la productividad psíquica. El paciente comprende con dificultad y responde lentamente.', features:['Atención disminuida','Lentitud en respuestas y pensamiento','Dificultad de comprensión'], dx:'Encefalopatías metabólicas, intoxicaciones por fármacos o alcohol.' },
+  { term:'Confusión mental', category:'Conciencia', shortDef:'Alteración global de funciones mentales', longDef:'Estado de conciencia alterada en el cual se afectan orientación, atención, memoria, comprensión y pensamiento, con incoherencia y desorganización conductual.', features:['Desorientación en tiempo, espacio y persona','Incoherencia del discurso','Alteración de memoria de fijación'], dx:'Síndrome confusional agudo, fases iniciales de demencia.' },
+  { term:'Delirium', category:'Conciencia', shortDef:'Alteración fluctuante de conciencia y atención con alucinaciones', longDef:'Síndrome agudo y transitorio caracterizado por déficit de atención, desorientación, alteraciones sensoperceptivas (alucinaciones/ilusiones), agitación psicomotriz y curso fluctuante, que empeora en la noche.', features:['Alteración fluctuante del nivel de alerta','Alucinaciones visuales y auditivas','Agitación psicomotriz, curso nocturno más grave'], dx:'Delirium infeccioso, síndrome de abstinencia alcohólica.' },
+  { term:'Estados oniroides', category:'Conciencia', shortDef:'Vivencias similares al sueño en vigilia', longDef:'Estado en el que predominan experiencias alucinatorias escénicas, semejantes a soñar despierto, con desconexión parcial de la realidad y fabulación, seguido de amnesia parcial.', features:['Escenas vívidas como sueños','Desconexión parcial con el entorno','Amnesia posterior parcial'], dx:'Intoxicaciones, epilepsia, esquizofrenia (episodios agudos).' },
+  { term:'Estados crepusculares', category:'Conciencia', shortDef:'Estrechamiento de la conciencia con conducta automática', longDef:'Estado en el cual la conciencia se restringe a una actividad limitada, con desconexión parcial del entorno, conducta aparentemente organizada pero incoherente y amnesia total posterior.', features:['Actividad automática o finalista','Pérdida de conciencia parcial','Amnesia completa del episodio'], dx:'Epilepsia del lóbulo temporal, fugas disociativas.' },
+  { term:'Coma', category:'Conciencia', shortDef:'Pérdida total de la conciencia y reactividad', longDef:'Estado de abolición completa de la conciencia, en el cual no hay respuesta a estímulos externos (dolor, luz, voz), se afectan reflejos neurológicos y puede progresar a muerte cerebral.', features:['Ausencia de respuesta a estímulos','Reflejos neurológicos alterados','Evolución: somnolencia → estupor → coma'], dx:'Traumatismo craneoencefálico, hipoxia cerebral, intoxicaciones graves.' },
+
+  // ── TR. SUEÑO ──
+  { term:'Insomnio', category:'Tr. Sueño', shortDef:'Dificultad para conciliar o mantener el sueño', longDef:'Alteración del ritmo normal del sueño caracterizada por incapacidad de iniciar el sueño, despertares frecuentes o despertar precoz, lo que ocasiona sueño no reparador, fatiga diurna y alteraciones emocionales.', features:['Problemas para quedarse dormido','Despertares múltiples o tempranos','Cansancio e irritabilidad diurna'], dx:'Depresión mayor, trastorno de ansiedad generalizada, estrés postraumático.' },
+  { term:'Somnolencia', category:'Tr. Sueño', shortDef:'Excesiva tendencia al sueño diurno', longDef:'Estado patológico en el cual el paciente presenta dificultad para mantener la vigilia, con episodios de quedarse dormido en situaciones pasivas o incluso durante actividades cotidianas.', features:['Cabeceo o sueño en actividades','Disminución de la atención','Fatiga constante'], dx:'Depresión mayor, efectos secundarios de psicofármacos (ansiolíticos, antipsicóticos).' },
+  { term:'Narcolepsia', category:'Tr. Sueño', shortDef:'Episodios súbitos e irresistibles de sueño diurno', longDef:'Trastorno neurológico caracterizado por accesos repentinos de sueño breve, asociados a cataplejía desencadenada por emociones, alucinaciones hipnagógicas y parálisis del sueño.', features:['Crisis súbitas de sueño','Pérdida de tono muscular (cataplejía)','Alucinaciones al inicio del sueño'], dx:'Narcolepsia (trastorno neurológico); puede confundirse con depresión atípica o esquizofrenia.' },
+  { term:'Hipersomnia', category:'Tr. Sueño', shortDef:'Necesidad excesiva de dormir con sueño no reparador', longDef:'Alteración en la cual el paciente duerme muchas horas (incluso más de 10 diarias), pero despierta con sensación de fatiga y dificultad para iniciar la vigilia, persistiendo el cansancio durante el día.', features:['Sueño prolongado','Inercia del sueño al despertar','Somnolencia diurna persistente'], dx:'Depresión atípica, trastorno bipolar en fase depresiva, encefalitis.' },
+  { term:'Parasomnias NoREM', category:'Tr. Sueño', shortDef:'Conductas anormales durante el sueño profundo', longDef:'Conjunto de trastornos en los que durante el sueño profundo se presentan conductas motoras o emocionales (caminar, gritar, orinar) con desconexión parcial de la realidad y amnesia al despertar.', features:['Sonambulismo: actos automáticos en sueño','Terrores nocturnos: gritos y confusión con amnesia','Enuresis: emisión involuntaria de orina'], dx:'Trastornos de ansiedad infantil, epilepsia nocturna, neurosis.' },
+  { term:'Parasomnias REM', category:'Tr. Sueño', shortDef:'Alteraciones oníricas con predominio de miedo', longDef:'Trastornos caracterizados por sueños vívidos y aterradores en la fase REM, que generan despertares angustiantes; en las pesadillas el paciente recuerda claramente el contenido onírico.', features:['Pesadillas intensas y recurrentes','Sueños angustiosos que interrumpen el descanso','Recuerdo claro al despertar'], dx:'Trastorno por estrés postraumático, ansiedad generalizada, depresión.' },
+
+  // ── ATENCIÓN ──
+  { term:'Distractibilidad', category:'Atención', shortDef:'Incapacidad para mantener la atención por interferencia externa', longDef:'Alteración en la cual el sujeto no logra mantener la concentración porque estímulos irrelevantes del ambiente captan su atención fácilmente, interrumpiendo el hilo de la actividad mental.', features:['Cambio frecuente de foco atencional','Pérdida de continuidad en tareas','Influencia marcada de estímulos externos'], dx:'TDAH, manía, esquizofrenia.' },
+  { term:'Hipoprosexia', category:'Atención', shortDef:'Disminución de la capacidad atencional', longDef:'Estado caracterizado por un déficit en la capacidad para fijar y mantener la atención, asociado a lentitud cognitiva, fatiga y falta de concentración en las tareas.', features:['Atención disminuida y débil','Dificultad para fijar la mente en un estímulo','Fácil fatigabilidad'], dx:'Depresión mayor, estados de fatiga intensa, esquizofrenia en fases defectuales.' },
+  { term:'Aprosexia', category:'Atención', shortDef:'Ausencia total de atención', longDef:'Estado extremo en el que la capacidad de atención está prácticamente abolida, con imposibilidad para fijar o sostener cualquier estímulo, generalmente asociado a alteración severa de conciencia.', features:['Falta absoluta de atención','Desconexión del entorno','Incapacidad para responder a estímulos relevantes'], dx:'Estados confusionales graves, coma vigil, deterioro cognitivo severo.' },
+  { term:'Hiperprosexia', category:'Atención', shortDef:'Exageración patológica de la atención', longDef:'Estado en el que la capacidad de atención se encuentra aumentada de forma anormal, con concentración intensa y persistente en determinados estímulos, lo que limita la flexibilidad mental.', features:['Atención excesivamente focalizada','Imposibilidad para desviar la concentración','Asociación con hiperalerta'], dx:'Trastorno de ansiedad generalizada, paranoia, estados maníacos.' },
+
+  // ── ORIENTACIÓN ──
+  { term:'Desorientación autopsíquica', category:'Orientación', shortDef:'Pérdida del conocimiento de la propia identidad', longDef:'Alteración en la función que permite al sujeto reconocerse a sí mismo (nombre, identidad, rasgos personales); el paciente puede no saber quién es, dudar de su identidad o presentar respuestas incoherentes sobre su propia biografía.', features:['Confusión sobre nombre/edad/identidad','Negación o sustitución de la propia persona','Respuestas vacilantes o confabuladas'], dx:'Fugas disociativas, estados disociativos agudos, demencias o cuadros confusionales graves.' },
+  { term:'Desorientación alopsíquica', category:'Orientación', shortDef:'Incapacidad para ubicarse en el tiempo y/o el espacio', longDef:'Alteración en la orientación temporal y espacial: el sujeto no sabe la fecha, la estación, la hora, dónde se encuentra o reconoce mal el entorno.', features:['Errores en fecha/día/mes/año','Confusión sobre el lugar','Errores horarios y dificultad para situarse en secuencia temporal'], dx:'Delirium, fases avanzadas de demencia, estados post-ictales o intoxicaciones.' },
+  { term:'Desorientación global', category:'Orientación', shortDef:'Compromiso simultáneo de la orientación personal y temporoespacial', longDef:'Estado en que están afectadas tanto la orientación autopsíquica (persona) como la alopsíquica (tiempo/espacio); implica incapacidad amplia para reconocer a sí mismo y para ubicarse en tiempo/espacio.', features:['Confusión generalizada','Respuestas incoherentes sobre quién es y dónde/cuándo está','Curso fluctuante o persistente según la etiología'], dx:'Delirium severo, encefalopatías, hematomas, demencias avanzadas.' },
+
+  // ── MEMORIA ──
+  { term:'Hipermnesia', category:'Memoria', shortDef:'Exageración de la memoria', longDef:'Capacidad anormalmente aumentada para recordar detalles, a veces triviales, de manera intensa y vívida.', features:['Recuerdos muy detallados','Frecuente en estados emocionales intensos'], dx:'Estados maníacos, intoxicación por sustancias, epilepsia.' },
+  { term:'Amnesia', category:'Memoria', shortDef:'Pérdida de la memoria', longDef:'Incapacidad parcial o total para fijar, retener o evocar recuerdos, de inicio súbito o progresivo, con causas orgánicas o psicógenas.', features:['Puede afectar el pasado, el presente o períodos concretos'], dx:'Alzheimer, Korsakoff, traumatismos, epilepsia, disociación.', subtypes:'Parcial: pérdida limitada a un periodo concreto.\nRetrógrada: incapacidad para recordar hechos antes del evento desencadenante.\nAnterógrada: incapacidad para registrar nuevos recuerdos tras el evento.\nSelectiva: olvido de un aspecto particular (ej. episodio traumático).\nGlobal: pérdida extensa que combina retrógrada y anterógrada.' },
+  { term:'Paramnesia', category:'Memoria', shortDef:'Distorsión de los recuerdos o falsos reconocimientos', longDef:'Alteración cualitativa de la memoria en la que se falsifican recuerdos, se confunden con otros, o se producen errores de reconocimiento.', features:['El sujeto cree firmemente en recuerdos o reconocimientos falsos'], dx:'Esquizofrenia, epilepsia del lóbulo temporal, estados confusionales.', subtypes:'Confabulaciones: recuerdos falsos para llenar lagunas de memoria.\nPseudología fantástica: narraciones falsas elaboradas con apariencia real.\nDéjà vu: sensación de familiaridad ante algo nuevo.\nJamais vu: sensación de extrañeza ante algo familiar.\nProsopagnosia: incapacidad para reconocer rostros.' },
+  { term:'Dismnesia', category:'Memoria', shortDef:'Alteración incompleta de la memoria', longDef:'Trastorno en el cual la evocación de los recuerdos es inexacta, fragmentada o deformada. No hay pérdida absoluta como en la amnesia, sino una modificación de la calidad del recuerdo.', features:['Olvidos parciales, evocación imprecisa','Recuerdos mezclados o transformados','Influida por estados emocionales o déficit de atención'], dx:'Depresión, ansiedad, estados confusionales, demencia incipiente.' },
+
+  // ── SENSOPERCEPCIÓN ──
+  { term:'Hiperpercepción', category:'Sensopercepción', shortDef:'Intensificación anormal de las percepciones', longDef:'Estado en el cual los estímulos sensoriales se experimentan de manera exagerada, con mayor viveza e intensidad, incluso resultando molestos o dolorosos.', features:['Mayor sensibilidad a sonidos, luces, olores o tacto','Puede estar vinculada a hipervigilancia'], dx:'Estados de ansiedad, intoxicaciones por drogas estimulantes, manía.' },
+  { term:'Hipopercepción', category:'Sensopercepción', shortDef:'Disminución de la intensidad perceptiva', longDef:'El sujeto percibe estímulos del entorno con menor claridad o fuerza que lo habitual, sin que exista déficit sensorial primario.', features:['Experiencia de apagamiento','Pérdida de nitidez o empobrecimiento perceptivo'], dx:'Depresión mayor, estados de fatiga extrema, esquizofrenia incipiente.' },
+  { term:'Agnosia', category:'Sensopercepción', shortDef:'Incapacidad para reconocer estímulos con órganos sensoriales intactos', longDef:'Trastorno en el cual, con visión, audición o tacto conservados, la persona no puede identificar objetos, sonidos o rostros. Es consecuencia de lesiones cerebrales corticales.', features:['Fallo en la integración perceptiva','El paciente percibe pero no reconoce'], dx:'Lesiones parietales u occipitales, demencia, tumores cerebrales.' },
+  { term:'Ilusiones', category:'Sensopercepción', shortDef:'Percepción deformada de un estímulo real', longDef:'Alteración en la que un estímulo existente en la realidad externa es interpretado erróneamente o distorsionado, generando una percepción equivocada.', features:['Requiere un estímulo real como base'], dx:'Fatiga, fiebre, estados de ansiedad, inicio de psicosis.', subtypes:'Pareidolias: percepción de formas reconocibles en estímulos vagos (ej. ver caras en las nubes).' },
+  { term:'Alucinaciones', category:'Sensopercepción', shortDef:'Percepción sin objeto real', longDef:'Experiencia perceptiva vivida con claridad y fuerza sensorial, sin estímulo externo que la origine, no controlable por la voluntad y con vivencia de realidad.', features:['El paciente percibe como si fueran reales','Sin corresponder al entorno objetivo'], dx:'Esquizofrenia, psicosis tóxicas, delirium tremens, epilepsia.', subtypes:'Auditivas: voces, ruidos, música inexistente.\nVisuales: ver personas, objetos o luces que no están.\nOlfatorias: percibir olores sin causa externa.\nGustativas: sabores sin estímulo real.\nTáctiles: sensaciones de contacto en la piel.\nCinestésicas: sensación de movimiento corporal inexistente.\nPseudoalucinaciones: experiencias que el sujeto reconoce como irreales (más "internas").\nHipnagógicas/Hipnopómpicas: al quedarse dormido o al despertar (no patológicas).' },
+  { term:'Despersonalización', category:'Sensopercepción', shortDef:'Sensación de extrañeza respecto a uno mismo', longDef:'Alteración de la vivencia del yo en la que el paciente experimenta una sensación persistente o recurrente de estar separado de sí mismo, como si fuera un observador externo de sus pensamientos, emociones o cuerpo.', features:['Sensación de irrealidad','Autoobservación','Conserva juicio de realidad','Genera ansiedad'], dx:'Trastornos disociativos, ansiedad, trastorno de pánico, TEPT.' },
+  { term:'Desrealización', category:'Sensopercepción', shortDef:'Percepción de irrealidad del entorno', longDef:'Alteración caracterizada por experimentar el ambiente como extraño, lejano, artificial o irreal, manteniendo conciencia de que dicha percepción no corresponde a la realidad.', features:['Entorno extraño','Sensación de sueño','Objetos irreales','Juicio de realidad conservado'], dx:'Ansiedad, trastornos disociativos, TEPT.' },
+  { term:'Metamorfopsia', category:'Sensopercepción', shortDef:'Distorsión de la forma de los objetos', longDef:'Alteración perceptiva en la que los objetos son vistos con formas deformadas o modificadas respecto a su apariencia real.', features:['Objetos deformados','Alteración visual','Distorsión perceptiva'], dx:'Migraña, epilepsia, lesiones occipitales.' },
+  { term:'Micropsia', category:'Sensopercepción', shortDef:'Percepción de objetos más pequeños', longDef:'Alteración visual en la que los objetos son percibidos con un tamaño menor al real.', features:['Objetos pequeños','Distorsión visual','Conserva conciencia'], dx:'Síndrome de Alicia en el País de las Maravillas, migraña.' },
+  { term:'Macropsia', category:'Sensopercepción', shortDef:'Percepción de objetos más grandes', longDef:'Alteración perceptiva en la que los objetos se observan aumentados de tamaño respecto a la realidad.', features:['Aumento aparente del tamaño','Alteración visual','Percepción distorsionada'], dx:'Migraña, epilepsia.' },
+  { term:'Dismegalopsia', category:'Sensopercepción', shortDef:'Percepción irregular del tamaño de los objetos', longDef:'Distorsión visual en la que diferentes partes de un objeto se perciben con tamaños desiguales.', features:['Deformación visual','Alteración espacial','Percepción anómala'], dx:'Migraña, lesiones occipitales.' },
+  { term:'Sinestesia', category:'Sensopercepción', shortDef:'Estimulación de un sentido produce otro', longDef:'Fenómeno perceptivo donde un estímulo perteneciente a una modalidad sensorial provoca simultáneamente una experiencia en otra modalidad distinta.', features:['Escuchar colores','Ver sonidos','Experiencia involuntaria'], dx:'Fenómeno fisiológico, consumo de alucinógenos.' },
+  { term:'Alucinosis', category:'Sensopercepción', shortDef:'Alucinaciones con conciencia de enfermedad', longDef:'Experiencias alucinatorias en las que el paciente reconoce que las percepciones son producto de una alteración y no corresponden a la realidad.', features:['Conserva insight','Alucinaciones persistentes','Juicio crítico preservado'], dx:'Alcoholismo crónico, enfermedad de Parkinson.' },
+  { term:'Alucinación funcional', category:'Sensopercepción', shortDef:'Alucinación desencadenada por un estímulo real', longDef:'Experiencia alucinatoria que aparece únicamente mientras existe un estímulo sensorial real en la misma modalidad.', features:['Depende de un estímulo','Desaparece al cesar el estímulo','Misma modalidad sensorial'], dx:'Esquizofrenia.' },
+  { term:'Alucinación refleja', category:'Sensopercepción', shortDef:'Estímulo en un sentido genera alucinación en otro', longDef:'Fenómeno en el que un estímulo real en una modalidad sensorial desencadena una alucinación en otra modalidad diferente.', features:['Dos modalidades sensoriales','Estímulo desencadenante','Percepción anómala'], dx:'Esquizofrenia.' },
+  { term:'Autoscopia', category:'Sensopercepción', shortDef:'Percepción de la propia imagen fuera del cuerpo', longDef:'Experiencia en la que el individuo observa una imagen de sí mismo situada en el espacio externo.', features:['Doble corporal','Experiencia visual','Fenómeno raro'], dx:'Epilepsia, lesiones parietales.' },
+  { term:'Heautoscopia', category:'Sensopercepción', shortDef:'Vivencia de duplicación corporal', longDef:'Experiencia compleja en la que el paciente percibe simultáneamente su propio cuerpo y un doble de sí mismo.', features:['Duplicación','Confusión corporal','Alteración del esquema corporal'], dx:'Epilepsia, lesiones neurológicas.' },
+  { term:'Fotopsias', category:'Sensopercepción', shortDef:'Percepción de destellos luminosos', longDef:'Sensación visual de luces, chispas o destellos sin un estímulo luminoso real.', features:['Destellos','Luces','Fenómeno visual'], dx:'Migraña, desprendimiento de retina.' },
+  { term:'Zoopsias', category:'Sensopercepción', shortDef:'Alucinaciones visuales de animales', longDef:'Percepción visual de animales inexistentes, habitualmente pequeños, con importante valor clínico en cuadros orgánicos.', features:['Animales inexistentes','Alucinación visual','Frecuente en delirium'], dx:'Delirium tremens.' },
+  { term:'Escisión perceptiva', category:'Sensopercepción', shortDef:'Separación entre percepción y significado', longDef:'Alteración en la que el paciente percibe correctamente un estímulo, pero experimenta dificultad para otorgarle significado emocional.', features:['Extrañeza','Desvinculación afectiva','Percepción conservada'], dx:'Esquizofrenia.' },
+  { term:'Hipervigilancia perceptiva', category:'Sensopercepción', shortDef:'Aumento excesivo de la percepción', longDef:'Estado de alerta aumentado que lleva al paciente a detectar continuamente estímulos del entorno.', features:['Explora constantemente','Alerta permanente','Sobreatención'], dx:'Ansiedad, TEPT.' },
+  { term:'Falsa identificación', category:'Sensopercepción', shortDef:'Reconocimiento erróneo de personas', longDef:'Alteración perceptiva donde el paciente identifica incorrectamente personas conocidas o desconocidas.', features:['Errores de reconocimiento','Confusión de identidad'], dx:'Demencias.' },
+  { term:'Prosopagnosia', category:'Sensopercepción', shortDef:'Incapacidad para reconocer rostros', longDef:'Alteración neuropsicológica que impide reconocer caras familiares pese a conservar la visión.', features:['No reconoce rostros','Visión conservada','Déficit cortical'], dx:'Lesiones occipitotemporales.' },
+  { term:'Somatognosia alterada', category:'Sensopercepción', shortDef:'Alteración del reconocimiento corporal', longDef:'Dificultad para reconocer correctamente partes del propio cuerpo.', features:['Esquema corporal alterado','Confusión corporal'], dx:'Lesiones parietales.' },
+  { term:'Asomatognosia', category:'Sensopercepción', shortDef:'Negación de una parte del cuerpo', longDef:'Incapacidad para reconocer una parte del propio cuerpo como perteneciente a sí mismo.', features:['Niega extremidades','Alteración corporal','Frecuente en lesiones derechas'], dx:'Accidente cerebrovascular parietal derecho.' },
+
+  // ── PENSAMIENTO (FORMA/CURSO) ──
+  { term:'Pensamiento animista', category:'Pensamiento', shortDef:'Atribuir vida o intención a objetos inanimados', longDef:'Forma primitiva de razonamiento en la que el sujeto concede características vitales, intencionales o espirituales a fenómenos naturales y objetos inertes.', features:['Explicaciones infantiles o mágicas de los fenómenos'], dx:'Esquizofrenia, pensamiento infantil, estados psicóticos.' },
+  { term:'Pensamiento mágico', category:'Pensamiento', shortDef:'Creencia en el poder causal de los pensamientos', longDef:'El individuo considera que sus ideas, palabras o actos tienen capacidad directa de influir en el mundo externo sin mediación lógica.', features:['Asociado a supersticiones, rituales, simbolismos'], dx:'Esquizofrenia, trastorno obsesivo-compulsivo, cultura infantil.' },
+  { term:'Pensamiento autista', category:'Pensamiento', shortDef:'Desconexión de la realidad externa', longDef:'Forma de pensamiento dominada por la vida interna, deseos y fantasías, desligada del mundo real y de la lógica compartida.', features:['Aislamiento, predominio de la fantasía','Dificultad para adaptarse a la realidad'], dx:'Esquizofrenia, trastornos del espectro autista.' },
+  { term:'Bloqueo', category:'Pensamiento', shortDef:'Interrupción súbita del pensamiento', longDef:'Suspensión brusca e involuntaria del curso del pensamiento, vivida por el sujeto como quedarse en blanco.', features:['Silencio repentino','Pérdida del hilo de la conversación'], dx:'Esquizofrenia, psicosis.' },
+  { term:'Disgregación', category:'Pensamiento', shortDef:'Pérdida de la coherencia en la asociación de ideas', longDef:'Alteración en la que los juicios y asociaciones se desorganizan, sin seguir un hilo lógico, produciendo un discurso incoherente.', features:['Frases fragmentadas, saltos sin conexión'], dx:'Esquizofrenia.' },
+  { term:'Fuga de ideas', category:'Pensamiento', shortDef:'Flujo rápido y cambiante de ideas', longDef:'Aceleración del pensamiento en la que las ideas se suceden de forma continua y superficial, con asociaciones basadas en rimas, sonidos o estímulos externos.', features:['Discurso apresurado, saltarín, difícil de seguir'], dx:'Episodios maníacos.' },
+  { term:'Bradipsiquia', category:'Pensamiento', shortDef:'Lentitud del pensamiento', longDef:'Disminución de la velocidad y fluidez de las ideas, con esfuerzo para mantener el curso del pensamiento.', features:['Respuestas tardías, silencios prolongados'], dx:'Depresión mayor, demencia, epilepsia.' },
+  { term:'Taquipsiquia', category:'Pensamiento', shortDef:'Aceleración del pensamiento', longDef:'Incremento en la velocidad ideativa, con discurso rápido y abundante, pero aún comprensible.', features:['Verborrea, tendencia a la dispersión'], dx:'Ansiedad, hipomanía.' },
+  { term:'Retardo del pensamiento', category:'Pensamiento', shortDef:'Lentitud marcada en la producción de ideas', longDef:'Retardo significativo en la generación y expresión del pensamiento, más intenso que la bradipsiquia.', features:['Pausas excesivas, discurso pobre'], dx:'Depresión melancólica, deterioro cognitivo.' },
+  { term:'Prolijidad', category:'Pensamiento', shortDef:'Discurso detallado que pierde el punto principal', longDef:'Discurso que se alarga con información secundaria irrelevante, aunque finalmente alcanza la idea principal.', features:['Dificultad para sintetizar, discurso enredado'], dx:'Epilepsia, personalidad obsesiva.' },
+  { term:'Perseveración', category:'Pensamiento', shortDef:'Repetición involuntaria de ideas o expresiones', longDef:'Persistencia patológica de una misma respuesta verbal o ideativa, incluso cuando ya no es pertinente.', features:['Responde lo mismo ante diferentes preguntas','Se "queda pegado" en una idea'], dx:'Esquizofrenia, demencias, lesiones frontales.' },
+  { term:'Ideas prevalentes', category:'Pensamiento', shortDef:'Idea que domina la vida psíquica', longDef:'Representación cargada afectivamente que ocupa de manera persistente la mente del sujeto, dirigiendo su conducta, pero sin llegar a la irracionalidad delirante.', features:['Fuerte impacto emocional, orienta la conducta'], dx:'Celos intensos, ambiciones, duelos.' },
+  { term:'Ideas sobrevaloradas', category:'Pensamiento', shortDef:'Ideas razonables pero exageradas en importancia', longDef:'Pensamientos aceptados por el sujeto como lógicos, pero que adquieren un valor desproporcionado, monopolizando su vida mental sin alcanzar el carácter de delirio.', features:['Constantes, emocionalmente cargadas, influyen en el comportamiento'], dx:'Fanatismos, anorexia nerviosa, hipocondría.' },
+  { term:'Ideas obsesivas', category:'Pensamiento', shortDef:'Pensamientos intrusivos, repetitivos e involuntarios', longDef:'Representaciones que irrumpen en la conciencia de manera repetida, contra la voluntad del sujeto, generando malestar y ansiedad. El paciente reconoce su irracionalidad.', features:['Carácter egodistónico (vividas como ajenas)','Generan compulsiones para neutralizarlas'], dx:'Trastorno obsesivo-compulsivo (TOC).' },
+  { term:'Ideas fóbicas', category:'Pensamiento', shortDef:'Temores irracionales y persistentes', longDef:'Pensamientos que expresan miedo intenso y desproporcionado frente a un objeto o situación, reconocidos como absurdos por el paciente, pero que provocan conductas de evitación.', features:['Ansiedad anticipatoria, conductas de escape'], dx:'Fobia social, agorafobia, fobias específicas.' },
+  { term:'Ideas hipocondríacas', category:'Pensamiento', shortDef:'Preocupación desmedida por la salud', longDef:'Convicciones persistentes de padecer una enfermedad grave, a pesar de evaluaciones médicas negativas. A menudo acompañadas de ansiedad somática.', features:['Búsqueda constante de confirmación médica','Nunca queda satisfecho con los resultados negativos'], dx:'Trastorno de ansiedad por enfermedad, depresión, esquizofrenia (delirio hipocondríaco).' },
+  { term:'Ideas delirantes', category:'Pensamiento', shortDef:'Creencias falsas e irreductibles a la lógica', longDef:'Convicciones firmes, erróneas y no compartidas por el entorno sociocultural, mantenidas con absoluta certeza y sin posibilidad de corrección por la evidencia.', features:['Convicción irrebatible','Certeza subjetiva','Imposibilidad de persuasión'], dx:'Esquizofrenia, trastorno delirante, psicosis orgánicas.', subtypes:'Persecutorias: el sujeto cree ser vigilado o dañado.\nCelotípicas: infidelidad injustificada de la pareja.\nMegalomaníacas: creencias de grandeza o poder extraordinario.\nMísticas/religiosas: convicción de ser elegido divino.\nSomáticas: creencias sobre alteraciones corporales.\nNihilistas: negación de existencia de partes del cuerpo (síndrome de Cotard).\nDe influencia/control: pensamientos controlados por fuerzas externas.' },
+  // Pensamiento (Curso — nuevos)
+  { term:'Circunstancialidad', category:'Pensamiento', shortDef:'Discurso excesivamente detallado que finalmente llega al objetivo', longDef:'Alteración del curso del pensamiento caracterizada por abundancia de detalles secundarios e irrelevantes antes de alcanzar la idea principal.', features:['Exceso de detalles','Dificultad para sintetizar','Finalmente responde la pregunta','Discurso prolijo'], dx:'Personalidad obsesiva, epilepsia, ansiedad.' },
+  { term:'Tangencialidad', category:'Pensamiento', shortDef:'Respuestas que nunca alcanzan el objetivo', longDef:'Alteración del pensamiento en la que el paciente inicia una respuesta relacionada con la pregunta, pero se desvía progresivamente sin llegar a contestarla.', features:['Desviación progresiva','No responde la pregunta','Asociaciones indirectas','Pérdida del objetivo'], dx:'Esquizofrenia, trastornos psicóticos.' },
+  { term:'Descarrilamiento', category:'Pensamiento', shortDef:'Cambio brusco entre ideas sin conexión lógica', longDef:'Alteración del pensamiento en la que el discurso cambia de un tema a otro sin relación comprensible.', features:['Pérdida de asociaciones','Cambios inesperados','Discurso difícil de seguir','Incoherencia parcial'], dx:'Esquizofrenia.' },
+  { term:'Asociaciones laxas', category:'Pensamiento', shortDef:'Debilitamiento de la relación lógica entre ideas', longDef:'Alteración caracterizada por conexiones ilógicas o débiles entre las ideas expresadas por el paciente.', features:['Ideas poco relacionadas','Asociaciones ilógicas','Discurso fragmentado'], dx:'Esquizofrenia.' },
+  { term:'Incoherencia', category:'Pensamiento', shortDef:'Pérdida completa de la organización lógica', longDef:'Alteración grave del pensamiento donde desaparece la relación lógica entre palabras, frases e ideas.', features:['Discurso incomprensible','Sin secuencia lógica','Pérdida de coherencia'], dx:'Esquizofrenia desorganizada.' },
+  { term:'Concretismo', category:'Pensamiento', shortDef:'Interpretación exclusivamente literal', longDef:'Incapacidad para comprender conceptos abstractos, metáforas o proverbios, interpretándolos únicamente de manera literal.', features:['Pensamiento literal','Dificultad para abstracciones','Interpretación concreta'], dx:'Esquizofrenia, discapacidad intelectual, demencias.' },
+  { term:'Sobreinclusión', category:'Pensamiento', shortDef:'Inclusión excesiva de elementos irrelevantes', longDef:'Alteración en la que el paciente incorpora información innecesaria dentro del razonamiento dificultando llegar a la conclusión.', features:['Información irrelevante','Dificultad para categorizar','Pensamiento difuso'], dx:'Esquizofrenia.' },
+  { term:'Pobreza del pensamiento', category:'Pensamiento', shortDef:'Disminución de la producción ideativa', longDef:'Reducción significativa en la cantidad de ideas generadas espontáneamente durante la conversación.', features:['Escasas ideas','Discurso breve','Contenido limitado'], dx:'Esquizofrenia, depresión.' },
+  { term:'Vaciamiento del pensamiento', category:'Pensamiento', shortDef:'Sensación de desaparición brusca de las ideas', longDef:'Experiencia subjetiva de pérdida repentina del contenido del pensamiento, vivida como si la mente quedara completamente vacía.', features:['Interrupción brusca','Sensación de mente vacía','Dificultad para continuar hablando'], dx:'Esquizofrenia.' },
+  { term:'Interceptación del pensamiento', category:'Pensamiento', shortDef:'Suspensión súbita del curso ideativo', longDef:'Detención abrupta del pensamiento durante el discurso, tras la cual el paciente es incapaz de recordar lo que iba a decir.', features:['Silencio inesperado','Olvida la idea previa','Reinicio del discurso'], dx:'Esquizofrenia.' },
+  { term:'Pensamiento perseverante', category:'Pensamiento', shortDef:'Persistencia patológica de una misma idea', longDef:'Alteración caracterizada por la repetición involuntaria de una idea o tema pese al cambio de preguntas o contexto.', features:['Repite la misma idea','Dificultad para cambiar de tema','Rigidez cognitiva'], dx:'Lesiones frontales, demencias.' },
+  { term:'Pensamiento divagatorio', category:'Pensamiento', shortDef:'Discurso errante sin objetivo definido', longDef:'Curso del pensamiento caracterizado por continuas desviaciones que dificultan mantener un hilo conductor.', features:['Cambia constantemente de tema','Escasa dirección','Discurso errático'], dx:'Manía, ansiedad.' },
+  { term:'Pensamiento ilógico', category:'Pensamiento', shortDef:'Conclusiones incompatibles con la lógica', longDef:'Forma de razonamiento en la que las conclusiones no derivan de manera lógica de las premisas expuestas.', features:['Errores de razonamiento','Conclusiones absurdas','Falta de lógica'], dx:'Esquizofrenia.' },
+  { term:'Pensamiento disgregado', category:'Pensamiento', shortDef:'Fragmentación extrema del discurso', longDef:'Alteración severa del pensamiento donde las asociaciones desaparecen casi por completo, generando un discurso incomprensible.', features:['Fragmentación','Asociaciones rotas','Lenguaje caótico'], dx:'Esquizofrenia desorganizada.' },
+  { term:'Pensamiento prolijo', category:'Pensamiento', shortDef:'Exceso de explicaciones innecesarias', longDef:'Discurso excesivamente detallado, redundante y lento, aunque finalmente conserva la lógica.', features:['Detalles innecesarios','Discurso largo','Responde finalmente'], dx:'Epilepsia, personalidad obsesiva.' },
+  { term:'Pensamiento restringido', category:'Pensamiento', shortDef:'Limitación del contenido ideativo', longDef:'Reducción significativa de la amplitud del pensamiento, con escasa espontaneidad y pocas asociaciones.', features:['Pocas ideas','Discurso breve','Escasa espontaneidad'], dx:'Depresión, esquizofrenia.' },
+  { term:'Neologismos ideativos', category:'Pensamiento', shortDef:'Creación de conceptos propios', longDef:'Producción de ideas construidas a partir de significados particulares que resultan incomprensibles para otras personas.', features:['Conceptos personales','Significados privados','Pensamiento idiosincrático'], dx:'Esquizofrenia.' },
+  { term:'Pensamiento estereotipado', category:'Pensamiento', shortDef:'Repetición rígida de esquemas ideativos', longDef:'Uso repetitivo de los mismos patrones de pensamiento independientemente del contexto.', features:['Rigidez','Repetición','Escasa flexibilidad'], dx:'Autismo, esquizofrenia.' },
+  { term:'Pensamiento bloqueado', category:'Pensamiento', shortDef:'Interrupción completa del pensamiento', longDef:'Suspensión súbita e involuntaria del curso ideativo con incapacidad temporal para continuarlo.', features:['Interrupción brusca','Silencio','Olvido inmediato'], dx:'Esquizofrenia.' },
+  { term:'Presión del pensamiento', category:'Pensamiento', shortDef:'Aceleración intensa del flujo ideativo', longDef:'Incremento extremo de la velocidad del pensamiento que dificulta organizar adecuadamente las ideas.', features:['Ideas rápidas','Dificultad para detener el pensamiento','Asociaciones aceleradas'], dx:'Manía.' },
+  // Pensamiento (Contenido — nuevos)
+  { term:'Ideas de referencia', category:'Pensamiento', shortDef:'Interpretación autorreferencial de acontecimientos neutros', longDef:'Creencia en la que el paciente interpreta hechos, comentarios, gestos o acontecimientos externos como dirigidos específicamente hacia él, sin evidencia objetiva.', features:['Autorreferencialidad','Interpretación errónea','Hipersignificación de estímulos','Puede evolucionar a delirio'], dx:'Esquizofrenia, trastorno delirante, trastorno esquizotípico.' },
+  { term:'Ideas de influencia', category:'Pensamiento', shortDef:'Creencia de ser controlado por fuerzas externas', longDef:'Convicción de que pensamientos, emociones o acciones son controlados por personas, objetos o fuerzas ajenas al individuo.', features:['Sensación de control externo','Pérdida de autonomía','Convicción firme'], dx:'Esquizofrenia.' },
+  { term:'Inserción del pensamiento', category:'Pensamiento', shortDef:'Creencia de que pensamientos ajenos son introducidos en la mente', longDef:'El paciente está convencido de que otras personas o fuerzas externas introducen pensamientos dentro de su mente.', features:['Pensamientos vividos como ajenos','Control externo','Convicción delirante'], dx:'Esquizofrenia.' },
+  { term:'Robo del pensamiento', category:'Pensamiento', shortDef:'Creencia de que los pensamientos son extraídos', longDef:'Convicción delirante de que los pensamientos son retirados o robados por una fuerza externa.', features:['Sensación de vacío mental','Pensamientos desaparecen','Explicación delirante'], dx:'Esquizofrenia.' },
+  { term:'Difusión del pensamiento', category:'Pensamiento', shortDef:'Creencia de que los demás conocen los pensamientos', longDef:'Convicción de que los pensamientos propios son accesibles o escuchados por otras personas.', features:['Pérdida de privacidad mental','Creencia delirante','Malestar intenso'], dx:'Esquizofrenia.' },
+  { term:'Lectura del pensamiento', category:'Pensamiento', shortDef:'Creencia de que otros pueden leer la mente', longDef:'Convicción delirante de que otras personas conocen el contenido de los pensamientos del paciente.', features:['Convicción absoluta','Desconfianza','Interpretación delirante'], dx:'Esquizofrenia.' },
+  { term:'Ideas de culpa', category:'Pensamiento', shortDef:'Sentimientos exagerados de responsabilidad', longDef:'Creencias persistentes de haber cometido errores o actos imperdonables, generalmente desproporcionadas respecto a la realidad.', features:['Autorreproches','Culpa excesiva','Autodesvalorización'], dx:'Depresión mayor.' },
+  { term:'Ideas de ruina', category:'Pensamiento', shortDef:'Convicción de pérdida económica o social', longDef:'Creencia persistente de que el paciente perderá todos sus bienes o se encuentra en una situación irreversible de pobreza.', features:['Pesimismo','Preocupación económica','Desesperanza'], dx:'Depresión psicótica.' },
+  { term:'Ideas nihilistas', category:'Pensamiento', shortDef:'Negación de la existencia propia o del mundo', longDef:'Creencias delirantes caracterizadas por la convicción de que uno mismo, partes del cuerpo o el mundo han dejado de existir.', features:['Negación de órganos','Sensación de inexistencia','Convicción absoluta'], dx:'Síndrome de Cotard, depresión psicótica.' },
+  { term:'Ideas de persecución', category:'Pensamiento', shortDef:'Creencia de ser perseguido o dañado', longDef:'Convicción de que otras personas buscan perjudicar, vigilar o dañar al paciente.', features:['Desconfianza','Hipervigilancia','Interpretaciones delirantes'], dx:'Esquizofrenia paranoide, trastorno delirante.' },
+  { term:'Ideas celotípicas', category:'Pensamiento', shortDef:'Convicción delirante de infidelidad', longDef:'Creencia firme e infundada de que la pareja mantiene relaciones amorosas o sexuales con otras personas.', features:['Celos patológicos','Vigilancia constante','Conductas de comprobación'], dx:'Trastorno delirante, alcoholismo.' },
+  { term:'Ideas megalomaníacas', category:'Pensamiento', shortDef:'Creencias exageradas de poder o grandeza', longDef:'Convicción de poseer capacidades, riqueza, poder o importancia extraordinaria.', features:['Grandiosidad','Superioridad','Autoimportancia'], dx:'Manía, esquizofrenia.' },
+  { term:'Ideas religiosas delirantes', category:'Pensamiento', shortDef:'Creencias religiosas patológicas', longDef:'Convicciones religiosas extremas incompatibles con el contexto sociocultural y sostenidas con certeza delirante.', features:['Misión divina','Elección especial','Revelaciones'], dx:'Esquizofrenia, manía.' },
+  { term:'Ideas somáticas', category:'Pensamiento', shortDef:'Creencias falsas sobre el cuerpo', longDef:'Convicción delirante de padecer enfermedades, deformidades o alteraciones corporales inexistentes.', features:['Preocupación corporal','Convicción absoluta','Sin evidencia médica'], dx:'Trastorno delirante tipo somático.' },
+  { term:'Ideas de referencia delirantes', category:'Pensamiento', shortDef:'Interpretación delirante de hechos cotidianos', longDef:'Forma delirante de las ideas de referencia donde cualquier acontecimiento del entorno se interpreta como dirigido específicamente al paciente.', features:['Convicción absoluta','No admite corrección','Interpretación delirante'], dx:'Esquizofrenia.' },
+  { term:'Delirio de Capgras', category:'Pensamiento', shortDef:'Creencia de sustitución de personas', longDef:'Convicción delirante de que una persona cercana ha sido reemplazada por un doble idéntico.', features:['Falso reconocimiento','Desconfianza','Alteración de la identidad'], dx:'Esquizofrenia, demencias.' },
+  { term:'Delirio de Fregoli', category:'Pensamiento', shortDef:'Creencia de que distintas personas son la misma', longDef:'Convicción delirante de que diferentes personas corresponden en realidad a un único individuo disfrazado.', features:['Identificación errónea','Persecución','Interpretación delirante'], dx:'Esquizofrenia.' },
+  { term:'Síndrome de Cotard', category:'Pensamiento', shortDef:'Delirio nihilista extremo', longDef:'Síndrome caracterizado por la convicción delirante de estar muerto, no existir o haber perdido órganos internos.', features:['Niega existir','Cree estar muerto','Ideas nihilistas'], dx:'Depresión psicótica, esquizofrenia.' },
+  { term:'Ideas hipocondríacas delirantes', category:'Pensamiento', shortDef:'Convicción delirante de padecer una enfermedad', longDef:'Creencia inamovible de sufrir una enfermedad grave pese a evidencia médica concluyente en contra.', features:['Convicción absoluta','No acepta explicaciones','Persistencia'], dx:'Trastorno delirante somático.' },
+  { term:'Ideas de pobreza', category:'Pensamiento', shortDef:'Convicción de miseria económica inminente', longDef:'Creencia persistente de encontrarse en una situación económica desastrosa independientemente de la realidad objetiva.', features:['Pesimismo','Desesperanza','Ansiedad económica'], dx:'Depresión mayor con síntomas psicóticos.' },
+
+  // ── LENGUAJE ──
+  { term:'Disartria', category:'Lenguaje', shortDef:'Alteración de la articulación de las palabras', longDef:'Trastorno motor del lenguaje caracterizado por dificultad en la articulación y modulación de los sonidos, debido a lesión de los órganos bucofonatorios o de sus vías nerviosas.', features:['Habla lenta, mal articulada, con pronunciación imprecisa'], dx:'Lesiones cerebelosas, esclerosis múltiple, accidentes cerebrovasculares.' },
+  { term:'Anartria', category:'Lenguaje', shortDef:'Imposibilidad total de articular palabras', longDef:'Pérdida completa de la capacidad de articular sonidos del lenguaje, secundaria a lesiones neurológicas graves en los centros motores del habla.', features:['Mutismo motor, conserva comprensión'], dx:'Lesiones bulbares, esclerosis lateral amiotrófica avanzada.' },
+  { term:'Dislalia', category:'Lenguaje', shortDef:'Dificultad para pronunciar ciertos fonemas', longDef:'Trastorno de articulación consistente en la incapacidad para pronunciar correctamente algunos sonidos, sin que exista lesión neurológica o motora grave.', features:['Sustitución, omisión o distorsión de fonemas'], dx:'Alteraciones funcionales del lenguaje en niños, retrasos en el desarrollo.' },
+  { term:'Afasia', category:'Lenguaje', shortDef:'Alteración adquirida del lenguaje por lesión cerebral', longDef:'Trastorno en la capacidad de comprender o expresar lenguaje, debido a daño en áreas cerebrales específicas, con inteligencia y órganos periféricos conservados.', features:['Puede afectar comprensión, expresión o denominación'], dx:'Accidentes cerebrovasculares, traumatismos, tumores cerebrales.', subtypes:'Afasia sensorial (Wernicke): dificultad para entender el lenguaje.\nAfasia motora (Broca): dificultad para expresar lenguaje, aunque comprende.\nAfasia nominal (anómica): incapacidad para encontrar palabras.' },
+  { term:'Palilalia', category:'Lenguaje', shortDef:'Repetición involuntaria de palabras o frases', longDef:'Alteración del lenguaje en la cual el paciente repite de forma compulsiva y monótona una misma palabra, frase o sílaba, sin intención comunicativa.', features:['Repetición automática, sin significado nuevo'], dx:'Enfermedad de Parkinson, esquizofrenia, demencias.' },
+  { term:'Logoclonia', category:'Lenguaje', shortDef:'Repetición de sílabas dentro de una palabra', longDef:'Alteración caracterizada por la repetición automática e involuntaria de sílabas de una palabra ya iniciada, interrumpiendo la fluidez del discurso.', features:['Fragmentación de palabras ("pa-pa-papel")'], dx:'Demencia senil, enfermedad de Parkinson, lesiones neurológicas.' },
+  { term:'Taquilalia', category:'Lenguaje', shortDef:'Habla anormalmente acelerada', longDef:'Trastorno caracterizado por producción excesiva y rápida del lenguaje, difícil de interrumpir, con tendencia a la dispersión temática.', features:['Flujo verbal incontrolable'], dx:'Estados maníacos, ansiedad, intoxicaciones por estimulantes.' },
+  { term:'Bradilalia', category:'Lenguaje', shortDef:'Habla anormalmente lenta', longDef:'Discurso caracterizado por ritmo muy lento, con intervalos prolongados entre palabras y frases, sin alteración orgánica en la articulación.', features:['Respuestas retardadas, comunicación dificultosa'], dx:'Depresión, demencias, cuadros confusionales.' },
+  { term:'Verbigeración', category:'Lenguaje', shortDef:'Repetición automática y sin sentido de palabras o frases', longDef:'Alteración en la que el sujeto repite de manera monótona, persistente y sin finalidad comunicativa, las mismas palabras o expresiones.', features:['Carácter automático, no intencional'], dx:'Esquizofrenia catatónica, demencias.' },
+  { term:'Mutismo', category:'Lenguaje', shortDef:'Ausencia voluntaria o involuntaria del habla', longDef:'Falta de expresión verbal, con órganos fonatorios intactos, debida a causas psicológicas (negativismo, inhibición, trauma).', features:['El paciente puede entender pero no habla'], dx:'Esquizofrenia catatónica, mutismo selectivo, depresiones graves.' },
+  { term:'Neologismo', category:'Lenguaje', shortDef:'Creación de palabras nuevas sin sentido compartido', longDef:'Invención de vocablos o expresiones que solo tienen significado para el paciente, generalmente en contextos psicóticos.', features:['Palabras incomprensibles para otros'], dx:'Esquizofrenia, psicosis.' },
+  { term:'Ensalada de palabras', category:'Lenguaje', shortDef:'Mezcla incoherente de palabras sin estructura', longDef:'Alteración grave en la que las palabras se yuxtaponen sin organización gramatical, careciendo de sentido comprensible.', features:['Discurso fragmentado e incomprensible'], dx:'Esquizofrenia desorganizada, estados confusionales severos.' },
+  { term:'Ecolalia', category:'Lenguaje', shortDef:'Repetición automática de palabras ajenas', longDef:'El sujeto repite de manera involuntaria y automática palabras o frases pronunciadas por otra persona, sin intención comunicativa.', features:['Imitación verbal, inmediata o retardada'], dx:'Autismo, esquizofrenia, demencias.' },
+  { term:'Coprolalia', category:'Lenguaje', shortDef:'Emisión involuntaria de palabras obscenas', longDef:'Expresión verbal incontrolable de insultos, obscenidades o palabras socialmente inapropiadas.', features:['Explosiva, repetitiva, fuera de contexto'], dx:'Síndrome de Tourette, esquizofrenia.' },
+  { term:'Disfemia', category:'Lenguaje', shortDef:'Trastorno del ritmo y fluidez del habla', longDef:'Alteración caracterizada por interrupciones en la fluidez del lenguaje debido a repeticiones, prolongaciones o bloqueos de sonidos y sílabas.', features:['Tensión muscular, ansiedad al hablar'], dx:'Tartamudez evolutiva en infancia, exacerbada por ansiedad.' },
+  { term:'Agrafia', category:'Lenguaje', shortDef:'Pérdida adquirida de la capacidad de escribir', longDef:'Trastorno en el que el paciente pierde la habilidad para expresarse por escrito, debido a lesiones en áreas cerebrales encargadas de la escritura.', features:['Escritura imposible o totalmente desorganizada'], dx:'Lesiones en lóbulo parietal izquierdo, accidentes cerebrovasculares.' },
+  { term:'Alexia', category:'Lenguaje', shortDef:'Pérdida adquirida de la capacidad de leer', longDef:'Trastorno de la lectura en el que el sujeto no puede reconocer palabras escritas, a pesar de conservar visión y capacidad intelectual.', features:['Imposibilidad para comprender el lenguaje escrito'], dx:'Lesiones occipitotemporales izquierdas, afasia de Wernicke, traumatismos.', subtypes:'Alexia pura: pérdida exclusiva de la lectura, con escritura conservada.\nAlexia con agrafia: se afecta tanto la lectura como la escritura.' },
+  // Lenguaje (nuevos)
+  { term:'Verborragia', category:'Lenguaje', shortDef:'Producción excesiva e incontrolable del habla', longDef:'Alteración caracterizada por un incremento patológico de la cantidad de lenguaje emitido, con dificultad para ser interrumpido y tendencia a monopolizar la conversación.', features:['Habla excesiva','Difícil de interrumpir','Discurso continuo','Aumento de productividad verbal'], dx:'Manía, hipomanía.' },
+  { term:'Presión del habla', category:'Lenguaje', shortDef:'Necesidad irresistible de hablar', longDef:'Aumento de la velocidad y cantidad del lenguaje, acompañado de urgencia subjetiva para continuar hablando.', features:['Habla acelerada','No permite interrupciones','Cambio rápido de temas'], dx:'Episodio maníaco.' },
+  { term:'Pobreza del habla', category:'Lenguaje', shortDef:'Disminución cuantitativa del lenguaje espontáneo', longDef:'Reducción importante de la cantidad de lenguaje producido espontáneamente durante la entrevista.', features:['Respuestas breves','Escasa espontaneidad','Discurso limitado'], dx:'Esquizofrenia, depresión mayor.' },
+  { term:'Pobreza del contenido del habla', category:'Lenguaje', shortDef:'Discurso abundante con escasa información', longDef:'El paciente habla con fluidez, pero transmite muy poca información relevante debido al uso excesivo de frases vagas o repetitivas.', features:['Muchas palabras','Poca información','Respuestas vagas'], dx:'Esquizofrenia.' },
+  { term:'Latencia aumentada del habla', category:'Lenguaje', shortDef:'Demora para iniciar las respuestas', longDef:'Incremento anormal del tiempo transcurrido entre la pregunta del entrevistador y el inicio de la respuesta del paciente.', features:['Silencios prolongados','Inicio tardío','Respuestas lentas'], dx:'Depresión, esquizofrenia, deterioro cognitivo.' },
+  { term:'Disprosodia', category:'Lenguaje', shortDef:'Alteración de la entonación del habla', longDef:'Modificación patológica del ritmo, intensidad o melodía del lenguaje hablado.', features:['Entonación anormal','Monotonía','Alteración emocional del habla'], dx:'Parkinson, lesiones del hemisferio derecho.' },
+  { term:'Aprosodia', category:'Lenguaje', shortDef:'Ausencia de expresión emocional en la voz', longDef:'Pérdida de la capacidad para expresar o comprender la prosodia emocional del lenguaje.', features:['Voz monótona','Sin expresión afectiva','Dificultad emocional'], dx:'Lesiones cerebrales derechas.' },
+  { term:'Hipofonía', category:'Lenguaje', shortDef:'Disminución del volumen de la voz', longDef:'Reducción patológica de la intensidad vocal durante el habla.', features:['Voz baja','Difícil de escuchar','Escasa intensidad'], dx:'Enfermedad de Parkinson.' },
+  { term:'Monotonía del habla', category:'Lenguaje', shortDef:'Ausencia de variación en la entonación', longDef:'Lenguaje emitido con una entonación uniforme y pobre modulación afectiva.', features:['Entonación plana','Escasa expresividad','Ritmo uniforme'], dx:'Esquizofrenia, Parkinson.' },
+  { term:'Circunloquio', category:'Lenguaje', shortDef:'Rodeos innecesarios para expresar una idea', longDef:'Uso de numerosas palabras o descripciones indirectas para comunicar un concepto sencillo.', features:['Rodeos','Explicaciones extensas','Dificultad para nombrar'], dx:'Afasia anómica.' },
+  { term:'Pararrespuesta', category:'Lenguaje', shortDef:'Respuesta incongruente con la pregunta', longDef:'El paciente responde con contenidos que no guardan relación lógica con la pregunta formulada.', features:['Respuesta inapropiada','Incongruencia','Desorganización'], dx:'Esquizofrenia.' },
+  { term:'Musitación', category:'Lenguaje', shortDef:'Habla susurrada e ininteligible', longDef:'Lenguaje emitido en voz muy baja, casi imperceptible y difícil de comprender.', features:['Susurros','Difícil comprensión','Volumen muy bajo'], dx:'Catatonía, depresión grave.' },
+  { term:'Soliloquio', category:'Lenguaje', shortDef:'Hablar consigo mismo', longDef:'Producción verbal dirigida hacia uno mismo sin intención comunicativa con el entorno.', features:['Conversa consigo mismo','Monólogo espontáneo','Frecuente aislamiento'], dx:'Esquizofrenia.' },
+  { term:'Monólogo', category:'Lenguaje', shortDef:'Discurso unilateral prolongado', longDef:'Habla extensa mantenida sin permitir la participación del interlocutor.', features:['No permite interacción','Discurso continuo','Escasa reciprocidad'], dx:'Manía.' },
+  { term:'Bloqueo del habla', category:'Lenguaje', shortDef:'Interrupción brusca del discurso', longDef:'Suspensión repentina del lenguaje hablado sin causa externa aparente, acompañada de incapacidad para continuar la idea.', features:['Silencio súbito','Olvida lo que decía','Reinicio posterior'], dx:'Esquizofrenia.' },
+  { term:'Discurso incoherente', category:'Lenguaje', shortDef:'Lenguaje sin organización lógica', longDef:'Producción verbal desestructurada en la que desaparece la coherencia gramatical o semántica.', features:['Incomprensible','Sin secuencia lógica','Fragmentación'], dx:'Esquizofrenia desorganizada.' },
+  { term:'Discurso circunstancial', category:'Lenguaje', shortDef:'Exceso de detalles antes de responder', longDef:'Forma de expresión verbal excesivamente detallada que finalmente llega a responder la pregunta formulada.', features:['Muchos detalles','Responde al final','Prolijidad'], dx:'Personalidad obsesiva.' },
+  { term:'Discurso tangencial', category:'Lenguaje', shortDef:'Nunca responde la pregunta', longDef:'El paciente inicia una respuesta relacionada, pero se desvía progresivamente sin llegar al punto solicitado.', features:['Desviación','No responde','Asociaciones indirectas'], dx:'Esquizofrenia.' },
+  { term:'Discurso perseverante', category:'Lenguaje', shortDef:'Repetición persistente de un mismo tema', longDef:'El paciente insiste repetidamente en el mismo contenido verbal pese al cambio de preguntas o contexto.', features:['Repetición','Rigidez','Dificultad para cambiar de tema'], dx:'Demencias, lesiones frontales.' },
+  { term:'Discurso estereotipado', category:'Lenguaje', shortDef:'Uso repetitivo de expresiones fijas', longDef:'Lenguaje caracterizado por la repetición constante de frases o expresiones idénticas con escasa variabilidad.', features:['Frases repetidas','Escasa creatividad','Rigidez verbal'], dx:'Esquizofrenia, trastornos neurocognitivos.' },
+
+  // ── AFECTIVIDAD ──
+  { term:'Euforia', category:'Afectividad', shortDef:'Estado de ánimo alegre y optimista', longDef:'Elevación del tono afectivo caracterizada por sensación de bienestar, optimismo y jovialidad, no siempre en proporción con la realidad objetiva.', features:['Alegría generalizada, optimismo excesivo','Disminución de la crítica'], dx:'Trastorno bipolar (fase hipomaníaca o maníaca), intoxicación por alcohol o estimulantes.' },
+  { term:'Hipomanía', category:'Afectividad', shortDef:'Estado de ánimo elevado de menor intensidad que la manía', longDef:'Alteración caracterizada por ánimo expansivo, aumento de energía y sociabilidad, con reducción del sueño, pero sin deterioro funcional marcado ni síntomas psicóticos.', features:['Alegre, activo, confiado, con mayor productividad'], dx:'Trastorno bipolar tipo II.' },
+  { term:'Manía', category:'Afectividad', shortDef:'Elevación patológica del ánimo con pérdida de control', longDef:'Estado de exaltación anímica caracterizado por euforia intensa, hiperactividad, verborrea, fuga de ideas, disminución del sueño y conductas impulsivas, frecuentemente con síntomas psicóticos.', features:['Hiperactividad, irritabilidad, ideas de grandeza','Conducta desinhibida'], dx:'Trastorno bipolar tipo I.' },
+  { term:'Éxtasis', category:'Afectividad', shortDef:'Elevación extrema del ánimo con vivencia de plenitud', longDef:'Estado afectivo de máxima intensidad caracterizado por vivencia de bienestar pleno, sensación de unión con lo absoluto o pérdida de la autoconciencia.', features:['Expresiones de arrebato místico, trance emocional'], dx:'Experiencias místicas, epilepsia del lóbulo temporal, esquizofrenia.' },
+  { term:'Apatía', category:'Afectividad', shortDef:'Falta de interés o motivación', longDef:'Estado caracterizado por ausencia de iniciativa, indiferencia emocional y falta de energía psíquica para realizar actividades.', features:['Escasa participación, ausencia de motivación, aspecto indiferente'], dx:'Demencias, depresión, esquizofrenia.' },
+  { term:'Ansiedad', category:'Afectividad', shortDef:'Estado de temor difuso sin objeto real', longDef:'Respuesta emocional anticipatoria frente a un peligro interno o externo indefinido, acompañada de síntomas físicos y cognitivos.', features:['Inquietud, tensión muscular, dificultad de concentración, síntomas autonómicos'], dx:'Trastorno de ansiedad generalizada, trastorno de pánico.' },
+  { term:'Pánico', category:'Afectividad', shortDef:'Ansiedad extrema e intensa', longDef:'Crisis súbita de miedo intenso, acompañado de síntomas vegetativos, sensación de catástrofe inminente o pérdida de control.', features:['Palpitaciones, disnea, temblores, miedo a morir o enloquecer'], dx:'Trastorno de pánico, estrés postraumático.' },
+  { term:'Depresión', category:'Afectividad', shortDef:'Estado de tristeza patológica persistente', longDef:'Síndrome afectivo caracterizado por tristeza profunda, pérdida de interés, inhibición psicomotora y sentimientos de desesperanza, que interfiere con la vida cotidiana.', features:['Llanto, fatiga, anhedonia, ideación suicida en casos graves'], dx:'Trastorno depresivo mayor, distimia.' },
+  { term:'Melancolía', category:'Afectividad', shortDef:'Tristeza profunda con vivencia dolorosa', longDef:'Forma grave de depresión caracterizada por dolor moral intenso, autorreproches, inhibición psicomotora y anhedonia absoluta.', features:['Desesperanza, insomnio precoz, pérdida de apetito, mayor riesgo suicida'], dx:'Depresión melancólica, depresión psicótica.' },
+  { term:'Anhedonia', category:'Afectividad', shortDef:'Incapacidad para experimentar placer', longDef:'Pérdida de la capacidad para disfrutar de actividades que antes resultaban agradables.', features:['Indiferencia frente a estímulos gratificantes'], dx:'Depresión mayor, esquizofrenia.' },
+  { term:'Labilidad afectiva', category:'Afectividad', shortDef:'Cambios bruscos e intensos del afecto', longDef:'Variabilidad exagerada de los estados afectivos, con oscilaciones rápidas entre alegría, tristeza, ira, etc., sin control voluntario.', features:['Emociones inestables, reacciones desproporcionadas'], dx:'Trastorno límite de personalidad, demencias, traumatismos craneales.' },
+  { term:'Ambivalencia', category:'Afectividad', shortDef:'Presencia simultánea de emociones opuestas', longDef:'El paciente experimenta de manera simultánea sentimientos contradictorios hacia un mismo objeto, persona o situación.', features:['Amor y odio coexistiendo al mismo tiempo'], dx:'Esquizofrenia, trastorno límite de personalidad.' },
+  { term:'Perplejidad', category:'Afectividad', shortDef:'Estado de desconcierto emocional', longDef:'Alteración afectiva caracterizada por sensación de incertidumbre, extrañeza o confusión frente a la realidad y a sí mismo.', features:['Expresión de asombro, actitud desconcertada'], dx:'Esquizofrenia, estados confusionales.' },
+  { term:'Afecto inapropiado', category:'Afectividad', shortDef:'Respuesta emocional discordante con la situación', longDef:'La expresión afectiva no corresponde al contexto externo ni al contenido del pensamiento.', features:['Reír al hablar de un hecho trágico, indiferencia ante situaciones graves'], dx:'Esquizofrenia.' },
+  { term:'Catatimia', category:'Afectividad', shortDef:'Influencia excesiva de la emoción sobre el pensamiento', longDef:'Alteración en la que los juicios, valoraciones y percepciones están deformados por el estado afectivo predominante.', features:['Pensamientos sesgados por miedo, ira, tristeza o euforia'], dx:'Trastornos afectivos, psicosis.' },
+  // Afectividad (nuevos)
+  { term:'Hipotimia', category:'Afectividad', shortDef:'Disminución patológica del tono afectivo', longDef:'Reducción persistente de la intensidad del estado afectivo caracterizada por tristeza, desánimo y disminución de la capacidad para experimentar emociones positivas.', features:['Tristeza persistente','Disminución del interés','Escasa reactividad emocional','Pesimismo'], dx:'Trastorno depresivo mayor, distimia.' },
+  { term:'Hipertimia', category:'Afectividad', shortDef:'Elevación patológica del tono afectivo', longDef:'Incremento anormal del estado afectivo con sensación de bienestar exagerado, optimismo excesivo o exaltación emocional.', features:['Alegría excesiva','Optimismo desproporcionado','Aumento de energía','Expansividad'], dx:'Hipomanía, manía.' },
+  { term:'Disforia', category:'Afectividad', shortDef:'Estado afectivo desagradable con irritabilidad', longDef:'Estado emocional caracterizado por malestar, irritabilidad, tensión interna e insatisfacción persistente.', features:['Irritabilidad','Malestar','Impaciencia','Hostilidad'], dx:'Trastorno bipolar, trastornos de personalidad, abstinencia de sustancias.' },
+  { term:'Aplanamiento afectivo', category:'Afectividad', shortDef:'Ausencia casi total de expresión emocional', longDef:'Disminución marcada de la expresión emocional observable, con reducción de gestos, tono de voz y reactividad afectiva.', features:['Expresión facial pobre','Voz monótona','Escasa gesticulación','Poca respuesta emocional'], dx:'Esquizofrenia, Parkinson.' },
+  { term:'Embotamiento afectivo', category:'Afectividad', shortDef:'Reducción de la intensidad emocional', longDef:'Disminución importante de la intensidad de la respuesta afectiva sin llegar a su desaparición completa.', features:['Poca expresividad','Reactividad disminuida','Escasa modulación emocional'], dx:'Esquizofrenia, depresión.' },
+  { term:'Frialdad afectiva', category:'Afectividad', shortDef:'Ausencia de calidez emocional', longDef:'Escasa capacidad para expresar cercanía, empatía o afecto hacia otras personas.', features:['Distanciamiento emocional','Indiferencia','Poca empatía'], dx:'Trastornos de personalidad, esquizofrenia.' },
+  { term:'Alexitimia', category:'Afectividad', shortDef:'Dificultad para identificar emociones', longDef:'Incapacidad para reconocer, diferenciar y expresar adecuadamente las propias emociones.', features:['Dificultad para verbalizar emociones','Pensamiento concreto','Escasa introspección'], dx:'Trastornos psicosomáticos, TEA, depresión.' },
+  { term:'Paratimia', category:'Afectividad', shortDef:'Afecto incongruente con la situación', longDef:'Respuesta afectiva discordante respecto al contenido del pensamiento o al contexto en el que ocurre.', features:['Reír ante una tragedia','Llorar sin motivo aparente','Incongruencia emocional'], dx:'Esquizofrenia.' },
+  { term:'Incontinencia afectiva', category:'Afectividad', shortDef:'Pérdida del control de la expresión emocional', longDef:'Incapacidad para modular adecuadamente la expresión emocional, con episodios de llanto o risa incontrolables.', features:['Llanto inmotivado','Risa inmotivada','Escaso control emocional'], dx:'Accidente cerebrovascular, esclerosis múltiple.' },
+  { term:'Rigidez afectiva', category:'Afectividad', shortDef:'Escasa variación emocional', longDef:'Limitación para modificar el estado afectivo frente a diferentes estímulos o situaciones.', features:['Emoción constante','Poca flexibilidad','Reactividad limitada'], dx:'Esquizofrenia, trastornos de personalidad.' },
+  { term:'Resonancia afectiva disminuida', category:'Afectividad', shortDef:'Respuesta emocional poco intensa', longDef:'Disminución de la capacidad para responder afectivamente a estímulos emocionales del entorno.', features:['Escasa empatía','Poca reacción','Expresión limitada'], dx:'Esquizofrenia.' },
+  { term:'Resonancia afectiva aumentada', category:'Afectividad', shortDef:'Respuesta emocional exagerada', longDef:'Incremento desproporcionado de la respuesta afectiva frente a estímulos de baja intensidad.', features:['Hipersensibilidad','Reacciones exageradas','Emotividad intensa'], dx:'Trastorno límite de personalidad.' },
+  { term:'Neotimia', category:'Afectividad', shortDef:'Aparición de sentimientos nuevos y extraños', longDef:'Vivencia afectiva completamente novedosa, difícil de describir y ajena a la experiencia emocional habitual del paciente.', features:['Sentimientos extraños','Vivencia inusual','Difícil descripción'], dx:'Esquizofrenia.' },
+  { term:'Indiferencia afectiva', category:'Afectividad', shortDef:'Ausencia de interés emocional', longDef:'Falta de respuesta emocional frente a acontecimientos que normalmente generarían implicación afectiva.', features:['Desinterés','Poca reacción','Escasa implicación emocional'], dx:'Esquizofrenia, demencias.' },
+  { term:'Afecto restringido', category:'Afectividad', shortDef:'Disminución del rango emocional', longDef:'Reducción de la amplitud de la expresión afectiva, aunque persiste cierta variabilidad emocional.', features:['Poca expresividad','Escasa modulación','Limitación emocional'], dx:'Esquizofrenia.' },
+  { term:'Afecto expansivo', category:'Afectividad', shortDef:'Expresión emocional exagerada', longDef:'Manifestación afectiva excesiva, intensa y poco contenida, generalmente acompañada de elevada expresividad gestual.', features:['Gesticulación intensa','Expresividad exagerada','Entusiasmo excesivo'], dx:'Manía.' },
+  { term:'Afecto superficial', category:'Afectividad', shortDef:'Emociones poco profundas', longDef:'Expresión afectiva caracterizada por escasa profundidad emocional y respuestas poco elaboradas.', features:['Emociones breves','Poca profundidad','Cambios rápidos'], dx:'Trastornos histriónicos.' },
+  { term:'Afecto lábil', category:'Afectividad', shortDef:'Cambios rápidos del afecto', longDef:'Oscilaciones bruscas e impredecibles de la expresión afectiva ante estímulos mínimos o sin desencadenante evidente.', features:['Cambio rápido','Inestabilidad','Variabilidad intensa'], dx:'Trastorno límite de personalidad.' },
+  { term:'Afecto adecuado', category:'Afectividad', shortDef:'Expresión emocional congruente', longDef:'Respuesta afectiva acorde con el contenido del pensamiento, el contexto y la situación clínica.', features:['Congruente','Reactivo','Apropiado','Estable'], dx:'Normalidad clínica.', normal:true },
+  { term:'Afecto hiporreactivo', category:'Afectividad', shortDef:'Respuesta emocional disminuida', longDef:'Reducción de la intensidad de las respuestas afectivas frente a estímulos que normalmente provocarían una reacción emocional.', features:['Escasa reacción','Poca expresividad','Respuesta limitada'], dx:'Depresión, esquizofrenia.' },
+
+  // ── CONDUCTA MOTORA ──
+  { term:'Impulsos', category:'Conducta Motora', shortDef:'Actos súbitos y sin reflexión', longDef:'Conductas motoras realizadas de forma repentina, irrefrenable y sin mediación de la voluntad consciente, frecuentemente sin considerar consecuencias.', features:['Inicio brusco, no planificados, a veces violentos o autolesivos'], dx:'Epilepsia, esquizofrenia.' },
+  { term:'Compulsiones', category:'Conducta Motora', shortDef:'Actos repetitivos e irresistibles', longDef:'Conductas motoras repetitivas, estereotipadas y persistentes que el sujeto siente necesidad de realizar para reducir ansiedad, aunque las reconoce como absurdas o sin sentido.', features:['Actos ritualizados, luchados conscientemente','Disminuyen malestar al ejecutarse'], dx:'Trastorno obsesivo-compulsivo (TOC).' },
+  { term:'Abulia', category:'Conducta Motora', shortDef:'Ausencia de voluntad', longDef:'Pérdida grave de la capacidad de iniciar actos voluntarios, con reducción extrema de la motivación y la iniciativa.', features:['Pasividad, falta de decisión, conducta inactiva'], dx:'Esquizofrenia, depresión mayor, demencias.' },
+  { term:'Hipobulia', category:'Conducta Motora', shortDef:'Disminución de la voluntad', longDef:'Reducción parcial de la capacidad de decidir e iniciar actos, con apatía y dificultad para sostener la actividad voluntaria.', features:['Lento inicio de tareas, falta de constancia'], dx:'Depresión, esquizofrenia residual, trastornos orgánicos.' },
+  { term:'Hiperbulia', category:'Conducta Motora', shortDef:'Exaltación patológica de la voluntad', longDef:'Incremento desproporcionado de la iniciativa y la capacidad de actuar, con tendencia a la hiperactividad y la impulsividad.', features:['Conductas múltiples iniciadas, a menudo sin conclusión'], dx:'Manía, hipomanía, estados de agitación.' },
+  { term:'Apraxia', category:'Conducta Motora', shortDef:'Incapacidad para ejecutar actos motores aprendidos', longDef:'Trastorno neurológico caracterizado por la pérdida de la capacidad de realizar movimientos intencionados y coordinados, pese a conservar fuerza, sensibilidad y comprensión.', features:['Comprende la orden y tiene capacidad motora, pero no logra ejecutar el acto'], dx:'Lesiones parietales, Alzheimer, enfermedades degenerativas.', subtypes:'Ideomotora: dificultad para movimientos simples ante una orden.\nIdeatoria: incapacidad para secuencias de actos complejos.\nDel vestir: incapacidad para coordinar movimientos al vestirse.\nConstructiva: dificultad para dibujar o construir objetos.' },
+  { term:'Ecopraxia', category:'Conducta Motora', shortDef:'Imitación automática de movimientos', longDef:'Repetición involuntaria y estereotipada de los movimientos observados en otras personas, sin intención propia.', features:['Copia mecánica de gestos'], dx:'Esquizofrenia catatónica, autismo, síndromes neurológicos.' },
+  { term:'Estereotipia motora', category:'Conducta Motora', shortDef:'Movimientos repetitivos sin finalidad', longDef:'Conductas motoras repetitivas, simples o complejas, carentes de objetivo y que se repiten de manera automática.', features:['Balanceo, palmoteo, giros'], dx:'Esquizofrenia, autismo, retraso mental.' },
+  { term:'Negativismo', category:'Conducta Motora', shortDef:'Resistencia automática a órdenes o estímulos', longDef:'Actitud de oposición motora o verbal, en la que el paciente resiste de manera activa o pasiva a las indicaciones externas.', features:['Desobediencia automática','Oposición activa (hacer lo contrario) o pasiva (no hacer nada)'], dx:'Esquizofrenia catatónica.' },
+  { term:'Flexibilidad cérea', category:'Conducta Motora', shortDef:'Resistencia y mantenimiento de posturas impuestas', longDef:'El cuerpo del paciente ofrece resistencia plástica a los movimientos pasivos, permaneciendo en la postura en que se lo coloca.', features:['"Como una estatua de cera", postura fija'], dx:'Esquizofrenia catatónica, encefalitis letárgica.' },
+  { term:'Catalepsia', category:'Conducta Motora', shortDef:'Inmovilidad y mantenimiento de posturas', longDef:'Estado en el que el sujeto mantiene de manera rígida e involuntaria una posición impuesta, con disminución de la respuesta a estímulos externos.', features:['Rigidez muscular, falta de iniciativa'], dx:'Esquizofrenia catatónica, histeria.' },
+  { term:'Tics', category:'Conducta Motora', shortDef:'Movimientos breves, repetitivos e involuntarios', longDef:'Contracciones musculares súbitas, rápidas y estereotipadas, que se repiten de forma semejante.', features:['Movimientos faciales, parpadeo, carraspeo'], dx:'Síndrome de Tourette, tics transitorios infantiles.' },
+  { term:'Mioclonías', category:'Conducta Motora', shortDef:'Sacudidas musculares breves e involuntarias', longDef:'Contracciones musculares súbitas y rápidas, que afectan uno o varios grupos musculares, pudiendo ser aisladas o repetitivas.', features:['"Sacudidas" o saltos musculares'], dx:'Epilepsia mioclónica, encefalopatías, hipoxia cerebral.' },
+
+  // ── INTELIGENCIA ──
+  { term:'Retardo mental leve', category:'Inteligencia', shortDef:'CI 50–69: dificultades escolares, cierta autonomía', longDef:'Trastorno del neurodesarrollo con CI entre 50–69. Aprenden habilidades académicas básicas y pueden lograr cierta autonomía laboral y social con apoyo.', features:['Dificultades de aprendizaje','Cierta autonomía con apoyo'], dx:'Síndrome de Down (leve), alteraciones metabólicas congénitas.' },
+  { term:'Retardo mental moderado', category:'Inteligencia', shortDef:'CI 35–49: habilidades básicas, supervisión parcial', longDef:'Trastorno del neurodesarrollo con CI entre 35–49. Aprenden habilidades comunicativas simples y requieren supervisión parcial en la vida diaria.', features:['Comunicación simple','Requieren supervisión parcial'], dx:'Síndrome de Down (moderado), síndrome de X frágil.' },
+  { term:'Retardo mental grave', category:'Inteligencia', shortDef:'CI 20–34: lenguaje limitado, alta dependencia', longDef:'Trastorno del neurodesarrollo con CI entre 20–34. Lenguaje muy limitado, dependencia alta para actividades básicas.', features:['Lenguaje muy limitado','Alta dependencia para AVD'], dx:'Alteraciones cromosómicas, encefalopatías severas.' },
+  { term:'Retardo mental profundo', category:'Inteligencia', shortDef:'CI <20: cuidados permanentes intensivos', longDef:'Trastorno del neurodesarrollo con CI menor a 20. Dificultades severas en comunicación, requieren cuidados permanentes e intensivos.', features:['Comunicación mínima','Cuidados permanentes intensivos'], dx:'Lesiones cerebrales graves, alteraciones genéticas severas.' },
+
+  // ── JUICIO Y RACIOCINIO ──
+  { term:'Juicio debilitado', category:'Juicio y Raciocinio', shortDef:'Capacidad crítica disminuida', longDef:'Alteración caracterizada por una disminución de la capacidad de valorar adecuadamente la realidad, con dificultad para prever consecuencias y analizar situaciones.', features:['Escasa capacidad de crítica, toma de decisiones inadecuadas'], dx:'Trastornos de personalidad, adicciones, retraso mental leve.' },
+  { term:'Juicio desviado', category:'Juicio y Raciocinio', shortDef:'Valoración de la realidad influida por ideas patológicas', longDef:'Alteración en la cual el juicio se encuentra distorsionado y guiado por ideas delirantes, obsesivas o fóbicas, que condicionan la interpretación de la realidad.', features:['Convicciones falsas, valoraciones absurdas'], dx:'Esquizofrenia, paranoia, trastornos delirantes.' },
+  { term:'Juicio deficiente', category:'Juicio y Raciocinio', shortDef:'Limitación global en la capacidad de juicio', longDef:'Reducción marcada en la capacidad de razonar y emitir juicios adecuados, secundaria a déficit intelectual o deterioro cognitivo.', features:['Razonamiento concreto, dificultad para abstracciones'], dx:'Retraso mental, demencias, deterioro cognitivo.' },
+  { term:'Juicio suspendido', category:'Juicio y Raciocinio', shortDef:'Pérdida temporal de la capacidad de juicio', longDef:'Estado en el que el sujeto queda momentáneamente incapacitado para emitir juicios, valorar la realidad o tomar decisiones.', features:['Confusión, incapacidad de respuesta crítica'], dx:'Estados confusionales, estupor, intoxicaciones.' },
+
+  // ── APARIENCIA GENERAL ──
+  { term:'Higiene adecuada', category:'Apariencia General', shortDef:'Cuidado corporal acorde al contexto', longDef:'Estado en el cual el paciente mantiene una adecuada limpieza corporal, aseo personal y cuidado de su imagen, compatible con su edad, contexto sociocultural y situación clínica.', features:['Aseo corporal conservado','Vestimenta limpia','Cuidado del cabello y uñas','Sin signos de abandono personal'], dx:'Normalidad clínica.', normal:true },
+  { term:'Higiene descuidada', category:'Apariencia General', shortDef:'Deterioro del cuidado personal', longDef:'Estado caracterizado por deficiente aseo corporal, ropa sucia o inadecuada y evidente abandono del autocuidado, pudiendo reflejar deterioro funcional o psicopatología.', features:['Mal olor corporal','Vestimenta sucia','Cabello descuidado','Abandono del autocuidado'], dx:'Esquizofrenia, depresión mayor, demencias, consumo de sustancias.' },
+  { term:'Vestimenta adecuada', category:'Apariencia General', shortDef:'Vestuario acorde al contexto', longDef:'Forma de vestir apropiada para la edad, sexo, condiciones climáticas y situación social del paciente.', features:['Acorde al clima','Acorde al contexto','Sin extravagancias','Aspecto organizado'], dx:'Normalidad clínica.', normal:true },
+  { term:'Vestimenta extravagante', category:'Apariencia General', shortDef:'Vestuario llamativo o excéntrico', longDef:'Uso de ropa excesivamente llamativa, poco convencional o incongruente con el contexto cultural o ambiental.', features:['Combinaciones inusuales','Colores llamativos','Accesorios excesivos','Aspecto excéntrico'], dx:'Manía, esquizofrenia, trastornos de personalidad.' },
+  { term:'Vestimenta inapropiada', category:'Apariencia General', shortDef:'Vestuario incongruente con el contexto', longDef:'Forma de vestir incompatible con el clima, la situación o las normas sociales esperadas.', features:['Ropa inadecuada para el clima','Vestuario incongruente','Desorganización en el arreglo personal'], dx:'Demencias, esquizofrenia, episodios maníacos.' },
+  { term:'Facies depresiva', category:'Apariencia General', shortDef:'Expresión facial triste', longDef:'Expresión facial caracterizada por tristeza, escasa movilidad facial, mirada hacia abajo y disminución de la expresividad emocional.', features:['Hipomimia','Mirada baja','Escasa expresión emocional','Lentitud gestual'], dx:'Trastorno depresivo mayor, duelo, melancolía.' },
+  { term:'Facies ansiosa', category:'Apariencia General', shortDef:'Expresión facial de preocupación', longDef:'Expresión facial de tensión, alerta e inquietud, acompañada frecuentemente de hipervigilancia.', features:['Mirada alerta','Fruncimiento del ceño','Tensión muscular facial','Inquietud'], dx:'Trastornos de ansiedad, crisis de pánico.' },
+  { term:'Facies hipomímica', category:'Apariencia General', shortDef:'Disminución de la expresividad facial', longDef:'Reducción marcada de los movimientos espontáneos de la musculatura facial, produciendo un rostro poco expresivo.', features:['Escasa gesticulación','Rostro inexpresivo','Pobre movilidad facial'], dx:'Parkinson, esquizofrenia, efectos extrapiramidales.' },
+  { term:'Contacto visual adecuado', category:'Apariencia General', shortDef:'Contacto ocular apropiado', longDef:'El paciente mantiene contacto visual espontáneo y adecuado durante la entrevista clínica.', features:['Mirada directa','Contacto ocular estable','Favorece la interacción'], dx:'Normalidad clínica.', normal:true },
+  { term:'Contacto visual evitativo', category:'Apariencia General', shortDef:'Evita el contacto ocular', longDef:'El paciente evita mirar al entrevistador durante la interacción clínica.', features:['Mirada hacia abajo','Evita sostener la mirada','Incomodidad interpersonal'], dx:'Ansiedad social, depresión, trastornos del espectro autista.' },
+  { term:'Contacto visual fijo', category:'Apariencia General', shortDef:'Mirada persistentemente fija', longDef:'El paciente mantiene una mirada intensa, fija y poco modulada durante la entrevista.', features:['Escaso parpadeo','Mirada penetrante','Fijación ocular prolongada'], dx:'Esquizofrenia, manía, estados catatónicos.' },
+  { term:'Actitud colaboradora', category:'Apariencia General', shortDef:'Disposición favorable hacia la entrevista', longDef:'El paciente responde adecuadamente, mantiene cooperación y facilita el desarrollo de la entrevista clínica.', features:['Responde preguntas','Mantiene comunicación','Facilita la evaluación'], dx:'Normalidad clínica.', normal:true },
+  { term:'Actitud hostil', category:'Apariencia General', shortDef:'Conducta desafiante hacia el entrevistador', longDef:'El paciente manifiesta oposición, irritabilidad o agresividad verbal durante la entrevista.', features:['Respuestas agresivas','Irritabilidad','Resistencia a colaborar'], dx:'Trastornos de personalidad, manía, intoxicaciones.' },
+  { term:'Actitud suspicaz', category:'Apariencia General', shortDef:'Desconfianza hacia el entrevistador', longDef:'Actitud caracterizada por sospecha persistente respecto a las intenciones del entrevistador.', features:['Desconfianza','Respuestas evasivas','Vigilancia constante'], dx:'Esquizofrenia paranoide, trastorno delirante.' },
+  { term:'Actitud evasiva', category:'Apariencia General', shortDef:'Evita responder preguntas', longDef:'El paciente evita responder directamente a las preguntas o desvía continuamente la conversación.', features:['Cambia de tema','Respuestas ambiguas','Escasa colaboración'], dx:'Trastornos de personalidad, simulación, ansiedad.' },
+  { term:'Actitud indiferente', category:'Apariencia General', shortDef:'Escasa implicación emocional', longDef:'El paciente muestra desinterés por la entrevista y poca respuesta emocional frente a la evaluación.', features:['Desinterés','Poca iniciativa','Escasa reactividad emocional'], dx:'Esquizofrenia, depresión, demencias.' },
+
+  // ── FUNCIONES EJECUTIVAS ──
+  { term:'Planificación', category:'Funciones Ejecutivas', shortDef:'Capacidad para organizar acciones futuras', longDef:'Función ejecutiva que permite establecer objetivos, organizar recursos y secuenciar acciones para alcanzar una meta determinada.', features:['Organización','Secuenciación','Anticipación','Resolución de problemas'], dx:'Lesiones frontales, demencias.' },
+  { term:'Flexibilidad cognitiva', category:'Funciones Ejecutivas', shortDef:'Capacidad para cambiar estrategias', longDef:'Habilidad para modificar patrones de pensamiento o conducta en respuesta a cambios del entorno.', features:['Cambio de estrategia','Adaptación','Pensamiento flexible','Alternancia cognitiva'], dx:'Trastornos del espectro autista, lesiones frontales.' },
+  { term:'Rigidez cognitiva', category:'Funciones Ejecutivas', shortDef:'Dificultad para modificar estrategias', longDef:'Persistencia patológica de un mismo patrón de pensamiento o conducta pese a cambios en las demandas del entorno.', features:['Perseveración','Resistencia al cambio','Pensamiento inflexible','Dificultad para adaptarse'], dx:'Autismo, TOC, lesiones frontales.' },
+  { term:'Memoria de trabajo', category:'Funciones Ejecutivas', shortDef:'Manipulación temporal de información', longDef:'Sistema cognitivo responsable de mantener y manipular información durante un corto período para realizar tareas complejas.', features:['Retención temporal','Manipulación mental','Cálculo','Razonamiento'], dx:'TDAH, esquizofrenia, lesiones frontales.' },
+  { term:'Control inhibitorio', category:'Funciones Ejecutivas', shortDef:'Capacidad para inhibir respuestas automáticas', longDef:'Función ejecutiva que permite suprimir impulsos o respuestas inapropiadas para adaptarse a las demandas del contexto.', features:['Control de impulsos','Autorregulación','Conducta adaptativa','Inhibición de respuestas'], dx:'TDAH, manía, lesiones frontales.' },
+  { term:'Resolución de problemas', category:'Funciones Ejecutivas', shortDef:'Capacidad para encontrar soluciones', longDef:'Proceso cognitivo destinado a identificar problemas, generar alternativas y seleccionar la estrategia más eficaz.', features:['Análisis','Generación de alternativas','Toma de decisiones','Pensamiento lógico'], dx:'Demencias, lesiones frontales.' },
+  { term:'Fluidez verbal', category:'Funciones Ejecutivas', shortDef:'Producción rápida de palabras', longDef:'Capacidad para generar palabras siguiendo reglas fonológicas o semánticas en un tiempo determinado.', features:['Producción espontánea','Velocidad verbal','Organización semántica'], dx:'Demencias, lesiones frontales, Parkinson.' },
+  { term:'Organización', category:'Funciones Ejecutivas', shortDef:'Capacidad para estructurar actividades', longDef:'Función que permite ordenar tareas y recursos para alcanzar un objetivo específico.', features:['Orden','Secuencia','Priorización','Planificación'], dx:'Lesiones frontales.' },
+  { term:'Monitorización', category:'Funciones Ejecutivas', shortDef:'Supervisión de la propia conducta', longDef:'Capacidad para evaluar continuamente el desempeño propio y corregir errores durante la ejecución de una actividad.', features:['Autocorrección','Evaluación continua','Detección de errores'], dx:'Lesiones del lóbulo frontal.' },
+  { term:'Toma de decisiones', category:'Funciones Ejecutivas', shortDef:'Selección de la mejor alternativa', longDef:'Proceso cognitivo mediante el cual el individuo evalúa distintas opciones y elige la más adecuada según las consecuencias esperadas.', features:['Evaluación','Elección','Análisis de consecuencias'], dx:'Lesiones orbitofrontales, adicciones.' },
+  { term:'Perseveración ejecutiva', category:'Funciones Ejecutivas', shortDef:'Persistencia de una estrategia ineficaz', longDef:'Alteración ejecutiva caracterizada por la repetición de una misma respuesta pese a ser incorrecta o ineficaz.', features:['Repetición','Rigidez','Falta de adaptación'], dx:'Lesiones frontales, demencias.' },
+  { term:'Cognición social', category:'Funciones Ejecutivas', shortDef:'Comprensión de las interacciones sociales', longDef:'Conjunto de procesos cognitivos implicados en interpretar emociones, intenciones y conductas de otras personas.', features:['Empatía','Teoría de la mente','Interpretación emocional','Comprensión social'], dx:'Autismo, esquizofrenia, demencia frontotemporal.' },
+
+  // ── CONDUCTA ──
+  { term:'Conducta organizada', category:'Conducta', shortDef:'Comportamiento coherente y adaptativo', longDef:'Conducta que mantiene una secuencia lógica, dirigida a objetivos y adecuada al contexto social y cultural del paciente.', features:['Conducta coherente','Objetivos definidos','Adaptación al contexto','Interacción adecuada'], dx:'Normalidad clínica.', normal:true },
+  { term:'Conducta desorganizada', category:'Conducta', shortDef:'Comportamiento incoherente y desestructurado', longDef:'Alteración conductual caracterizada por acciones sin finalidad aparente, desorganización de la actividad y pérdida de la conducta dirigida a objetivos.', features:['Desorganización conductual','Actos sin finalidad','Dificultad para completar tareas','Comportamiento impredecible'], dx:'Esquizofrenia, delirium, episodios maníacos graves.' },
+  { term:'Conducta impulsiva', category:'Conducta', shortDef:'Acciones realizadas sin reflexión previa', longDef:'Patrón conductual caracterizado por responder de forma inmediata a estímulos internos o externos sin valorar las consecuencias.', features:['Escaso autocontrol','Reacciones inmediatas','Conductas riesgosas','Dificultad para inhibir respuestas'], dx:'TDAH, trastorno límite de la personalidad, manía.' },
+  { term:'Conducta agresiva', category:'Conducta', shortDef:'Comportamiento dirigido a causar daño', longDef:'Conducta verbal o física orientada a lesionar, intimidar o amenazar a otras personas o al entorno.', features:['Amenazas','Hostilidad','Violencia verbal','Violencia física'], dx:'Psicosis, intoxicación por sustancias, trastornos de personalidad.' },
+  { term:'Conducta heteroagresiva', category:'Conducta', shortDef:'Agresión dirigida hacia otras personas', longDef:'Manifestación conductual en la que el comportamiento agresivo se orienta específicamente hacia terceros.', features:['Amenazas','Golpes','Violencia física','Violencia verbal'], dx:'Manía, psicosis, trastornos explosivos.' },
+  { term:'Conducta autoagresiva', category:'Conducta', shortDef:'Agresión dirigida hacia sí mismo', longDef:'Conducta caracterizada por lesiones físicas o acciones dañinas realizadas contra el propio cuerpo, con o sin intención suicida.', features:['Cortes','Golpes autoinfligidos','Quemaduras','Autolesiones repetitivas'], dx:'Trastorno límite de personalidad, depresión, trastornos disociativos.' },
+  { term:'Conducta suicida', category:'Conducta', shortDef:'Comportamiento dirigido a provocar la propia muerte', longDef:'Conjunto de pensamientos, planes, intentos o actos destinados a producir la muerte del propio individuo.', features:['Ideación suicida','Plan suicida','Intentos previos','Alto riesgo vital'], dx:'Depresión mayor, trastorno bipolar, esquizofrenia.' },
+  { term:'Conducta oposicionista', category:'Conducta', shortDef:'Resistencia persistente a normas y figuras de autoridad', longDef:'Patrón persistente de desafío, oposición y resistencia hacia figuras de autoridad.', features:['Discute constantemente','Desobedece normas','Provoca conflictos','Actitud desafiante'], dx:'Trastorno negativista desafiante.' },
+  { term:'Conducta desafiante', category:'Conducta', shortDef:'Actitud de confrontación hacia el entorno', longDef:'Comportamiento caracterizado por oposición deliberada, provocación y confrontación con otras personas.', features:['Confrontación','Provocación','Irritabilidad','Hostilidad'], dx:'Trastornos de personalidad, trastorno negativista desafiante.' },
+  { term:'Conducta evitativa', category:'Conducta', shortDef:'Evitación persistente de situaciones', longDef:'Comportamiento orientado a evitar personas, lugares o situaciones que generan ansiedad o malestar.', features:['Aislamiento','Evitación social','Escapes frecuentes','Restricción conductual'], dx:'Fobia social, TEPT, ansiedad generalizada.' },
+  { term:'Conducta regresiva', category:'Conducta', shortDef:'Retorno a patrones conductuales infantiles', longDef:'Manifestación conductual en la que el individuo adopta comportamientos propios de etapas evolutivas anteriores.', features:['Dependencia','Infantilización','Llanto fácil','Búsqueda excesiva de protección'], dx:'Trastornos disociativos, reacciones al estrés.' },
+  { term:'Conducta ritualista', category:'Conducta', shortDef:'Comportamientos repetitivos con finalidad ansiolítica', longDef:'Secuencia repetitiva de actos ejecutados siguiendo reglas rígidas para disminuir ansiedad o prevenir consecuencias temidas.', features:['Rituales','Repetición','Rigidez','Malestar si se interrumpen'], dx:'Trastorno obsesivo-compulsivo.' },
+  { term:'Conducta estereotipada', category:'Conducta', shortDef:'Movimientos repetitivos sin finalidad', longDef:'Conducta motora repetitiva, invariable y carente de objetivo funcional.', features:['Balanceo','Palmoteo','Movimientos repetitivos','Escasa finalidad'], dx:'Autismo, esquizofrenia, discapacidad intelectual.' },
+  { term:'Conducta extravagante', category:'Conducta', shortDef:'Comportamiento socialmente llamativo', longDef:'Conducta claramente inusual o excéntrica que se aparta significativamente de las normas socioculturales.', features:['Excentricidad','Conducta llamativa','Escasa adecuación social'], dx:'Manía, esquizofrenia.' },
+  { term:'Conducta inhibida', category:'Conducta', shortDef:'Disminución marcada de la actividad espontánea', longDef:'Reducción significativa de la iniciativa y la participación espontánea en actividades o interacciones.', features:['Pasividad','Escasa iniciativa','Poca interacción'], dx:'Depresión mayor, esquizofrenia.' },
+  { term:'Conducta hiperactiva', category:'Conducta', shortDef:'Incremento excesivo de la actividad', longDef:'Estado caracterizado por aumento de la actividad motora y conductual, generalmente acompañado de inquietud e impulsividad.', features:['Actividad excesiva','Inquietud','Dificultad para permanecer sentado'], dx:'TDAH, manía.' },
+  { term:'Conducta sexual desinhibida', category:'Conducta', shortDef:'Comportamiento sexual inapropiado', longDef:'Manifestaciones sexuales realizadas sin consideración por las normas sociales o el contexto interpersonal.', features:['Comentarios sexuales','Tocamientos inapropiados','Desinhibición'], dx:'Manía, demencia frontotemporal.' },
+  { term:'Conducta manipuladora', category:'Conducta', shortDef:'Comportamiento orientado a controlar a otros', longDef:'Conducta dirigida a influir en el comportamiento de otras personas mediante engaño, presión emocional o estrategias instrumentales.', features:['Engaño','Victimización','Control interpersonal','Búsqueda de beneficios'], dx:'Trastornos de personalidad.' },
+  { term:'Conducta pueril', category:'Conducta', shortDef:'Comportamiento infantil inapropiado para la edad', longDef:'Manifestación conductual inmadura e infantil que resulta incongruente con la edad cronológica del paciente.', features:['Infantilización','Juego inapropiado','Dependencia excesiva'], dx:'Esquizofrenia, discapacidad intelectual.' },
+  { term:'Conducta catatónica', category:'Conducta', shortDef:'Alteración motora grave característica de la catatonía', longDef:'Patrón conductual caracterizado por inmovilidad, mutismo, negativismo o actividad motora excesiva sin propósito aparente.', features:['Estupor','Mutismo','Negativismo','Posturas mantenidas'], dx:'Esquizofrenia catatónica, trastornos afectivos, encefalitis.' },
+
+  // ── PSICOMOTRICIDAD ──
+  { term:'Psicomotricidad conservada', category:'Psicomotricidad', shortDef:'Actividad motora normal', longDef:'Actividad motora espontánea y voluntaria acorde con la edad, contexto y estado emocional del paciente, sin alteraciones cuantitativas ni cualitativas.', features:['Movimientos coordinados','Actividad motora normal','Expresión gestual adecuada','Sin movimientos anormales'], dx:'Normalidad clínica.', normal:true },
+  { term:'Agitación psicomotriz', category:'Psicomotricidad', shortDef:'Incremento patológico de la actividad motora', longDef:'Estado caracterizado por aumento desorganizado de la actividad motora acompañado de inquietud, incapacidad para permanecer quieto y elevada activación psicofisiológica.', features:['Inquietud constante','Deambulación','Movimientos repetitivos','Dificultad para permanecer sentado'], dx:'Manía, delirium, intoxicación por estimulantes, ansiedad grave.' },
+  { term:'Inhibición psicomotriz', category:'Psicomotricidad', shortDef:'Disminución marcada de la actividad motora', longDef:'Reducción significativa de la actividad motora espontánea, con lentitud de movimientos y respuestas, generalmente asociada a trastornos afectivos o neurológicos.', features:['Lentitud motora','Escasa gesticulación','Movimientos reducidos','Disminución de la iniciativa'], dx:'Depresión mayor, enfermedad de Parkinson.' },
+  { term:'Retardo psicomotor', category:'Psicomotricidad', shortDef:'Lentitud global de movimientos y respuestas', longDef:'Enlentecimiento generalizado de la actividad motora y del tiempo de respuesta durante la entrevista clínica.', features:['Respuestas lentas','Marcha lenta','Movimientos pausados','Expresión facial disminuida'], dx:'Depresión melancólica, demencias.' },
+  { term:'Estupor', category:'Psicomotricidad', shortDef:'Ausencia casi completa de actividad motora', longDef:'Estado caracterizado por inmovilidad, mutismo y escasa respuesta a estímulos externos, con conservación parcial o total de la conciencia.', features:['Inmovilidad','Mutismo','Escasa respuesta','Posturas mantenidas'], dx:'Catatonía, depresión grave, encefalopatías.' },
+  { term:'Acatisia', category:'Psicomotricidad', shortDef:'Incapacidad para permanecer quieto', longDef:'Sensación subjetiva intensa de inquietud acompañada de necesidad constante de moverse.', features:['Cambia continuamente de posición','Cruza y descruza piernas','Camina constantemente','Inquietud intensa'], dx:'Antipsicóticos, ISRS.' },
+  { term:'Manierismos', category:'Psicomotricidad', shortDef:'Movimientos exagerados y teatrales', longDef:'Gestos o movimientos voluntarios exagerados, extraños y poco naturales que acompañan la conducta del paciente.', features:['Gesticulación exagerada','Movimientos teatrales','Posturas llamativas'], dx:'Esquizofrenia.' },
+  { term:'Automatismos', category:'Psicomotricidad', shortDef:'Movimientos automáticos sin finalidad consciente', longDef:'Actos motores involuntarios realizados de forma automática y repetitiva, generalmente sin conciencia plena del paciente.', features:['Movimientos repetitivos','Escasa conciencia','Sin finalidad'], dx:'Epilepsia del lóbulo temporal, delirium.' },
+  { term:'Hipocinesia', category:'Psicomotricidad', shortDef:'Disminución de la cantidad de movimientos', longDef:'Reducción de la actividad motora espontánea y voluntaria.', features:['Movimientos escasos','Lentitud','Poca expresividad'], dx:'Parkinson, depresión.' },
+  { term:'Hipercinesia', category:'Psicomotricidad', shortDef:'Incremento de la actividad motora', longDef:'Aumento excesivo de movimientos espontáneos, generalmente asociado a estados de excitación psicomotriz.', features:['Actividad excesiva','Inquietud','Movimientos constantes'], dx:'Manía, TDAH.' },
+  { term:'Catalepsia (catatonía)', category:'Psicomotricidad', shortDef:'Mantenimiento prolongado de posturas', longDef:'Capacidad del paciente para mantener durante largo tiempo una postura impuesta por el examinador.', features:['Rigidez','Posturas mantenidas','Escasa movilidad'], dx:'Catatonía.' },
+  { term:'Flexibilidad cérea (catatonía)', category:'Psicomotricidad', shortDef:'Resistencia plástica al movimiento', longDef:'Fenómeno en el que el examinador puede colocar las extremidades del paciente en distintas posiciones, las cuales permanecen mantenidas durante un tiempo prolongado.', features:['Resistencia uniforme','Mantiene posturas','Rigidez plástica'], dx:'Esquizofrenia catatónica.' },
+  { term:'Negativismo motor', category:'Psicomotricidad', shortDef:'Resistencia inmotivada a las órdenes', longDef:'Oposición activa o pasiva a las indicaciones del examinador sin causa aparente.', features:['No coopera','Resistencia pasiva','Hace lo contrario de lo solicitado'], dx:'Catatonía.' },
+  { term:'Ecopraxia (psicomotriz)', category:'Psicomotricidad', shortDef:'Imitación automática de movimientos', longDef:'Reproducción involuntaria de los movimientos realizados por otra persona.', features:['Imitación automática','Sin intención consciente','Repetición inmediata'], dx:'Esquizofrenia, autismo.' },
+  { term:'Estereotipias', category:'Psicomotricidad', shortDef:'Movimientos repetitivos sin finalidad', longDef:'Secuencias motoras repetitivas, invariables y carentes de propósito.', features:['Balanceo','Palmoteo','Movimientos repetitivos'], dx:'Autismo, esquizofrenia.' },
+  { term:'Discinesia tardía', category:'Psicomotricidad', shortDef:'Movimientos involuntarios secundarios a neurolépticos', longDef:'Trastorno del movimiento caracterizado por movimientos involuntarios, repetitivos y persistentes, generalmente secundarios al uso prolongado de antipsicóticos.', features:['Muecas','Movimientos orofaciales','Protrusión lingual','Movimientos coreiformes'], dx:'Efectos adversos de antipsicóticos.' },
+  { term:'Distonía', category:'Psicomotricidad', shortDef:'Contracciones musculares sostenidas', longDef:'Contracciones musculares involuntarias que producen posturas anormales o movimientos repetitivos.', features:['Espasmos','Posturas anormales','Contracción mantenida'], dx:'Antipsicóticos, enfermedades neurológicas.' },
+  { term:'Temblor', category:'Psicomotricidad', shortDef:'Movimiento oscilatorio involuntario', longDef:'Movimiento rítmico e involuntario de una parte del cuerpo producido por contracciones alternantes de grupos musculares.', features:['Rítmico','Involuntario','Variable en intensidad'], dx:'Parkinson, ansiedad, hipertiroidismo.' },
+  { term:'Tics (psicomotriz)', category:'Psicomotricidad', shortDef:'Movimientos bruscos, rápidos y repetitivos', longDef:'Movimientos motores o vocalizaciones súbitas, breves y recurrentes que pueden ser parcialmente suprimidos.', features:['Parpadeo','Muecas','Carraspeo','Movimientos rápidos'], dx:'Síndrome de Tourette.' },
+  { term:'Mioclonías (psicomotriz)', category:'Psicomotricidad', shortDef:'Sacudidas musculares breves', longDef:'Contracciones musculares súbitas, breves e involuntarias que afectan uno o varios grupos musculares.', features:['Sacudidas','Inicio brusco','Breve duración'], dx:'Epilepsia, encefalopatías.' },
+
+  // ── EXAMEN MENTAL ──
+  { term:'Apariencia adecuada', category:'Examen Mental', shortDef:'Presentación personal acorde al contexto', longDef:'Paciente con higiene, vestimenta y arreglo personal adecuados para su edad, sexo, contexto sociocultural y situación clínica.', features:['Higiene conservada','Vestimenta apropiada','Aseo personal adecuado','Aspecto general cuidado'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Actitud colaboradora en entrevista', category:'Examen Mental', shortDef:'Disposición favorable durante la entrevista', longDef:'El paciente mantiene una actitud respetuosa, colaboradora y participativa durante la evaluación clínica.', features:['Establece rapport','Responde preguntas','Coopera durante la entrevista','Buena disposición'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Conciencia lúcida', category:'Examen Mental', shortDef:'Estado normal de conciencia', longDef:'Estado de vigilia normal que permite percibir, comprender e interactuar adecuadamente con el entorno.', features:['Alerta','Contacto adecuado con el medio','Respuestas apropiadas'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Orientación conservada', category:'Examen Mental', shortDef:'Orientado en las tres esferas', longDef:'Paciente orientado en persona, tiempo, espacio y situación actual.', features:['Orienta en persona','Orienta en tiempo','Orienta en espacio','Orienta en situación'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Atención conservada', category:'Examen Mental', shortDef:'Capacidad adecuada para mantener la atención', longDef:'El paciente logra focalizar, sostener y cambiar la atención según las demandas de la entrevista.', features:['Atención sostenida','Concentración adecuada','Sin distractibilidad'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Memoria conservada', category:'Examen Mental', shortDef:'Funciones mnésicas íntegras', longDef:'Conservación de la memoria inmediata, reciente y remota durante la exploración clínica.', features:['Memoria inmediata adecuada','Memoria reciente adecuada','Memoria remota adecuada'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Lenguaje conservado', category:'Examen Mental', shortDef:'Lenguaje claro y coherente', longDef:'Lenguaje espontáneo, fluido, articulado y comprensible, sin alteraciones en la expresión ni comprensión.', features:['Fluido','Coherente','Articulación adecuada','Comprensión intacta'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Pensamiento lógico', category:'Examen Mental', shortDef:'Curso y contenido normales', longDef:'Curso del pensamiento organizado, coherente, con asociaciones lógicas y contenido libre de alteraciones psicopatológicas.', features:['Curso lógico','Asociaciones normales','Contenido acorde con la realidad','Sin ideas delirantes'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Sensopercepción conservada', category:'Examen Mental', shortDef:'Percepción sin alteraciones', longDef:'El paciente no presenta alteraciones perceptivas durante la entrevista, manteniendo adecuada interpretación de los estímulos del entorno.', features:['Sin alucinaciones','Sin ilusiones','Percepción adecuada'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Afecto eutímico', category:'Examen Mental', shortDef:'Estado afectivo dentro de límites normales', longDef:'Expresión afectiva congruente con el contenido del pensamiento y la situación clínica, de intensidad y variabilidad apropiadas.', features:['Afecto congruente','Reactivo','Estable','Adecuada modulación emocional'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Estado de ánimo eutímico', category:'Examen Mental', shortDef:'Ánimo estable', longDef:'Estado emocional subjetivo caracterizado por estabilidad afectiva, ausencia de síntomas depresivos o expansivos clínicamente significativos.', features:['Ánimo estable','Sin tristeza patológica','Sin euforia patológica'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Psicomotricidad conservada (examen)', category:'Examen Mental', shortDef:'Actividad motora normal', longDef:'Actividad motora espontánea, coordinada y adecuada al contexto, sin alteraciones cuantitativas ni cualitativas.', features:['Movimientos normales','Marcha adecuada','Gesticulación congruente'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Juicio conservado', category:'Examen Mental', shortDef:'Capacidad adecuada para valorar la realidad', longDef:'El paciente demuestra capacidad para analizar situaciones, anticipar consecuencias y tomar decisiones acordes con la realidad.', features:['Buen juicio','Pensamiento crítico','Valoración adecuada'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Insight conservado (examen)', category:'Examen Mental', shortDef:'Adecuada conciencia de enfermedad', longDef:'El paciente reconoce su condición clínica, comprende la necesidad de tratamiento y mantiene adecuada autocrítica.', features:['Reconoce síntomas','Acepta tratamiento','Buena autocrítica'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Sueño conservado', category:'Examen Mental', shortDef:'Patrón normal de sueño', longDef:'Paciente refiere sueño de duración y calidad adecuadas, sin dificultades para iniciar o mantener el descanso.', features:['Sueño reparador','Horario regular','Sin despertares frecuentes'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Apetito conservado', category:'Examen Mental', shortDef:'Ingesta alimentaria adecuada', longDef:'Patrón alimentario habitual sin disminución ni aumento significativo del apetito.', features:['Apetito normal','Peso estable','Ingesta adecuada'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+  { term:'Funciones ejecutivas conservadas', category:'Examen Mental', shortDef:'Capacidad ejecutiva íntegra', longDef:'Conservación de la planificación, organización, flexibilidad cognitiva, control inhibitorio y resolución de problemas.', features:['Planificación adecuada','Flexibilidad cognitiva','Buen control inhibitorio','Resolución adecuada de problemas'], dx:'Hallazgo dentro de la normalidad.', normal:true },
+
+  // ── INSIGHT ──
+  { term:'Insight conservado', category:'Insight', shortDef:'Reconocimiento adecuado de la enfermedad', longDef:'Capacidad del paciente para reconocer la presencia de un trastorno mental, comprender sus síntomas y aceptar la necesidad de tratamiento.', features:['Reconoce la enfermedad','Comprende los síntomas','Acepta tratamiento','Colabora con la intervención'], dx:'Normalidad clínica.', normal:true },
+  { term:'Insight parcialmente conservado', category:'Insight', shortDef:'Reconocimiento parcial de la enfermedad', longDef:'El paciente reconoce algunos síntomas o dificultades, pero minimiza su gravedad o no establece una relación completa con el trastorno mental.', features:['Reconocimiento parcial','Minimiza la gravedad','Aceptación limitada','Explicaciones parcialmente racionales'], dx:'Trastornos depresivos, trastornos de ansiedad, trastorno bipolar.' },
+  { term:'Insight disminuido', category:'Insight', shortDef:'Escasa conciencia de enfermedad', longDef:'El paciente presenta una comprensión limitada de su condición clínica, atribuyendo sus síntomas a factores externos o minimizando significativamente su importancia.', features:['Escasa autocrítica','Minimiza síntomas','Culpa a terceros','Pobre adherencia terapéutica'], dx:'Esquizofrenia, trastorno bipolar, trastornos por consumo de sustancias.' },
+  { term:'Insight ausente', category:'Insight', shortDef:'Ausencia de conciencia de enfermedad', longDef:'Estado en el cual el paciente niega completamente la existencia de enfermedad mental y rechaza cualquier explicación clínica acerca de sus síntomas.', features:['Niega enfermedad','Rechaza tratamiento','No reconoce síntomas','Explicaciones delirantes o externas'], dx:'Esquizofrenia, trastorno delirante, manía, demencias.' },
+  { term:'Conciencia de enfermedad', category:'Insight', shortDef:'Reconocimiento subjetivo del trastorno', longDef:'Capacidad del individuo para identificar que presenta una alteración física o mental susceptible de evaluación y tratamiento.', features:['Reconoce síntomas','Busca ayuda','Acepta evaluación','Comprende consecuencias'], dx:'Normalidad clínica.', normal:true },
+  { term:'Anosognosia', category:'Insight', shortDef:'Desconocimiento neurológico del déficit', longDef:'Alteración neuropsicológica caracterizada por la incapacidad para reconocer un déficit neurológico o funcional secundario a una lesión cerebral.', features:['Niega déficit motor','Niega alteraciones cognitivas','No existe intención de engañar','Secundario a lesión cerebral'], dx:'Accidente cerebrovascular, enfermedad de Alzheimer, traumatismo craneoencefálico.' },
+];
+
+const CATEGORIES = [
+  'Apariencia General','Conciencia','Tr. Sueño','Atención','Orientación',
+  'Memoria','Sensopercepción','Pensamiento','Lenguaje','Afectividad',
+  'Conducta Motora','Inteligencia','Juicio y Raciocinio',
+  'Funciones Ejecutivas','Conducta','Psicomotricidad','Examen Mental','Insight'
+];
+const CAT_IDS = CATEGORIES.map(c => c.toLowerCase().replace(/[^a-z0-9]/g,'-'));
+
+let currentMode = 'glossary';
+let currentLayout = 'list';
+let activeCategoryFilter = 'all';
+let fcDeck = [...terms];
+let fcIndex = 0;
+let fcCategoryFilter = 'all';
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('total-terms').textContent = terms.length;
+  document.getElementById('total-cats').textContent = CATEGORIES.length;
+  document.getElementById('subtype-count').textContent = terms.filter(t => t.subtypes).length;
+  buildNav();
+  buildCatFilterBar();
+  buildGlossary(terms);
+  buildFcFilters();
+  renderFlashcard();
+  document.getElementById('search-bar').addEventListener('input', handleSearch);
+});
+
+// ── Navigation ──
+function buildNav() {
+  const ul = document.getElementById('nav-list');
+  CATEGORIES.forEach((cat, i) => {
+    const count = terms.filter(t => t.category === cat).length;
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#${CAT_IDS[i]}">${cat} <span class="badge">${count}</span></a>`;
+    ul.appendChild(li);
+  });
+}
+
+// ── Category filter bar ──
+function buildCatFilterBar() {
+  const bar = document.getElementById('cat-filter-bar');
+  const allBtn = document.createElement('button');
+  allBtn.className = 'cat-filter-btn active';
+  allBtn.textContent = 'Todas';
+  allBtn.onclick = () => setCatFilter('all', allBtn);
+  bar.appendChild(allBtn);
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-filter-btn';
+    btn.textContent = cat;
+    btn.onclick = () => setCatFilter(cat, btn);
+    bar.appendChild(btn);
+  });
+}
+
+function setCatFilter(cat, btn) {
+  activeCategoryFilter = cat;
+  document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const q = document.getElementById('search-bar').value.toLowerCase().trim();
+  applyFilters(q);
+}
+
+// ── Glossary ──
+function getFilteredTerms(q) {
+  let filtered = terms;
+  if (activeCategoryFilter !== 'all') filtered = filtered.filter(t => t.category === activeCategoryFilter);
+  if (q) filtered = filtered.filter(t =>
+    t.term.toLowerCase().includes(q) ||
+    t.category.toLowerCase().includes(q) ||
+    t.shortDef.toLowerCase().includes(q) ||
+    t.longDef.toLowerCase().includes(q) ||
+    (t.dx && t.dx.toLowerCase().includes(q))
+  );
+  return filtered;
+}
+
+function applyFilters(q) {
+  const filtered = getFilteredTerms(q);
+  document.getElementById('search-count').textContent = (q || activeCategoryFilter !== 'all') ? filtered.length : '';
+  buildGlossary(filtered);
+}
+
+function buildGlossary(filtered) {
+  const main = document.getElementById('glossary-view');
+  if (filtered.length === 0) {
+    main.innerHTML = '';
+    document.getElementById('no-results').style.display = 'block';
+    document.getElementById('nr-query').textContent = document.getElementById('search-bar').value;
+    return;
+  }
+  document.getElementById('no-results').style.display = 'none';
+  const grouped = {};
+  CATEGORIES.forEach(c => grouped[c] = []);
+  filtered.forEach(t => { if (grouped[t.category]) grouped[t.category].push(t); });
+  const gridClass = currentLayout === 'grid' ? 'view-grid' : 'view-list';
+  let html = '';
+  CATEGORIES.forEach((cat, i) => {
+    const arr = grouped[cat];
+    if (!arr.length) return;
+    html += `<section class="cat-section" id="${CAT_IDS[i]}">
+      <div class="cat-section-header">
+        <h2>${cat}</h2>
+        <span class="cat-count">${arr.length}</span>
+      </div>
+      <div class="terms-grid ${gridClass}">
+        ${arr.map(t => cardHTML(t)).join('')}
+      </div>
+    </section>`;
+  });
+  main.innerHTML = html;
+}
+
+function cardHTML(t) {
+  const feats = Array.isArray(t.features) ? t.features : [t.features];
+  const featsHTML = feats.map(f => `<li>${f}</li>`).join('');
+  const subtypesHTML = t.subtypes ? `<p class="card-section-label">Subtipos</p><div class="subtypes-block">${t.subtypes}</div>` : '';
+  const normalTag = t.normal ? `<span class="normal-tag">Normal</span>` : '';
+  return `
+    <div class="term-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-term">${t.term}${normalTag}</div>
+          <div class="card-subcategory">${t.category}</div>
+          <div class="card-shortdef">${t.shortDef}</div>
+        </div>
+        <div class="card-toggle">+</div>
+      </div>
+      <div class="card-body">
+        <p class="card-section-label">Definición</p>
+        <p class="card-longdef">${t.longDef}</p>
+        <p class="card-section-label">Características clínicas</p>
+        <ul class="features-list">${featsHTML}</ul>
+        <p class="card-section-label">Diagnóstico diferencial</p>
+        <div class="dx-box"><strong>Dx:</strong> ${t.dx}</div>
+        ${subtypesHTML}
+      </div>
+    </div>`;
+}
+
+function toggleCard(el) { el.classList.toggle('expanded'); }
+
+// ── Search ──
+function handleSearch() {
+  const q = this.value.toLowerCase().trim();
+  applyFilters(q);
+}
+
+// ── Mode ──
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const gv = document.getElementById('glossary-view');
+  const fv = document.getElementById('flashcard-view');
+  const cfb = document.getElementById('cat-filter-bar');
+  const sb = document.getElementById('sidebar');
+  if (mode === 'flashcards') {
+    gv.style.display = 'none';
+    fv.style.display = 'flex';
+    cfb.style.display = 'none';
+    sb.style.display = 'none';
+  } else {
+    gv.style.display = '';
+    fv.style.display = 'none';
+    cfb.style.display = '';
+    sb.style.display = '';
+    currentLayout = mode === 'grid' ? 'grid' : 'list';
+    buildGlossary(getFilteredTerms(document.getElementById('search-bar').value.toLowerCase().trim()));
+  }
+}
+
+// ── Flashcards ──
+function getDeck() {
+  if (fcCategoryFilter === 'all') return [...terms];
+  return terms.filter(t => t.category === fcCategoryFilter);
+}
+
+function buildFcFilters() {
+  const wrap = document.getElementById('fc-filter');
+  const allBtn = document.createElement('button');
+  allBtn.className = 'fc-filter-btn active';
+  allBtn.textContent = 'Todas';
+  allBtn.onclick = () => setFcFilter('all', allBtn);
+  wrap.appendChild(allBtn);
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'fc-filter-btn';
+    btn.textContent = cat;
+    btn.onclick = () => setFcFilter(cat, btn);
+    wrap.appendChild(btn);
+  });
+}
+
+function setFcFilter(cat, btn) {
+  fcCategoryFilter = cat;
+  fcIndex = 0;
+  fcDeck = getDeck();
+  document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('fc-cat-badge').textContent = cat === 'all' ? 'Todas' : cat;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  if (!fcDeck.length) return;
+  const t = fcDeck[fcIndex];
+  document.getElementById('fc-term-text').textContent = t.term;
+  document.getElementById('fc-back-content').innerHTML = `<p class="fc-def">${t.longDef}</p><p class="fc-dx">Dx: ${t.dx}</p>`;
+  const pct = ((fcIndex + 1) / fcDeck.length) * 100;
+  document.getElementById('fc-progress').style.width = pct + '%';
+  document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); }
+function shuffleCards() {
+  for (let i = fcDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+// ── Keyboard ──
+document.addEventListener('keydown', e => {
+  if (currentMode !== 'flashcards') return;
+  if (e.key === 'ArrowRight') nextCard();
+  if (e.key === 'ArrowLeft') prevCard();
+  if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+
+// ── Sidebar highlight ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.sidebar ul li a').forEach(a => {
+        a.classList.toggle('active-section', a.getAttribute('href') === `#${entry.target.id}`);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+
+setTimeout(() => {
+  document.querySelectorAll('.cat-section').forEach(s => observer.observe(s));
+}, 200);
+</script>
+</body>
+</html>
